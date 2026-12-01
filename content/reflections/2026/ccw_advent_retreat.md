@@ -7,11 +7,11 @@ liturgical_season = 'advent'
 toc = true
 +++
 
-A four-part Advent retreat sponsored by CCW.
+A four-part Advent retreat sponsored by the CCW (Council of Catholic Women).
 
 ## The Incarnation and the Parables {#first-reflection}
 
-*Gospel for the First Sunday of Advent (Year B) · [Mark 13:33–37](https://bible.usccb.org/bible/readings/112926.cfm)*
+*Gospel for the First Sunday of Advent (Year B) · Mark 13:33–37*
 
 Advent is a time to prepare for the Incarnation, when God takes on human flesh, when God becomes human. After two thousand years of proclaiming this dogma, I think it’s easy for us to lose our appreciation of what it means for our lives. How extraordinary it is that God would approach us in our humanity.
 
@@ -37,7 +37,7 @@ That is the mystery we are preparing to celebrate. God loves us as we truly are,
 
 ## John the Baptist and the Call of Israel {#second-reflection}
 
-*Gospel for the Second Sunday of Advent (Year B) · [Mark 1:1–8](https://bible.usccb.org/bible/readings/120626.cfm)*
+*Gospel for the Second Sunday of Advent (Year B) · Mark 1:1–8*
 
 John the Baptist is an interesting figure. He occupies a kind of liminal space between the Old Covenant and the New. He belongs to Israel, to the long history of Judaism and to its prophets. His way of life suggests the Nazirite vow, which connects him all the way back to the age of the judges. And he points directly to Christ, to the Messiah, though he dies before he sees Christ’s work brought to completion.
 
@@ -65,7 +65,7 @@ And so in God’s particular call of Israel are the seeds of his call and electi
 
 ## Humility and the Gift of Divine Life {#third-reflection}
 
-*Gospel for the Third Sunday of Advent (Year B) · [John 1:6–8, 19–28](https://bible.usccb.org/bible/readings/121326.cfm)*
+*Gospel for the Third Sunday of Advent (Year B) · John 1:6–8, 19–28*
 
 One of the most astounding things about the history of salvation is that God involves us in it. He makes us active participants in our own salvation. He gives the very people who ruined everything the strength, and the privilege, of helping to undo it.
 
@@ -95,7 +95,7 @@ God implants within us a kind of restlessness, a desire for the infinite. Only h
 
 ## The Incarnation in Smallness {#fourth-reflection}
 
-*Gospel for the Fourth Sunday of Advent (Year B) · [Luke 1:26–38](https://bible.usccb.org/bible/readings/122026.cfm)*
+*Gospel for the Fourth Sunday of Advent (Year B) · Luke 1:26–38*
 
 At last, we come to the Incarnation itself. We call this moment the Annunciation. We tend to speak of Christmas as the celebration of the Incarnation. At the Nativity of the Lord, the Incarnation becomes visible to us. And we carry that celebration through to Epiphany, when it becomes visible to the nations, represented by the Magi. These are the moments when the Incarnation is made manifest. But it begins here, at the Annunciation, when God takes on human flesh at his human conception.
 
