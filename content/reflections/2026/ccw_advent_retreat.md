@@ -62,3 +62,33 @@ Even here, God leaves room for negotiation. When he calls Israel together as a n
 That is who we see in Christ, the one who is both God and man. He fulfills the promises of God, the hopes and expectations of Israel. He fulfills that desire for a truly human relationship with God. In Christ, we have everything we wanted. God himself is our king. He gives us order in the most human way. A way we recognize. In Christ, God reigns in a way that respects and expresses our own human nature.
 
 And so in God’s particular call of Israel are the seeds of his call and election of all humanity. We find that hope fulfilled in Jesus Christ. That is who John the Baptist is pointing to, the one who fulfills every hope and desire of Israel, and in that fulfillment, fulfills the desires of all peoples.
+
+## Humility and the Gift of Divine Life {#third-reflection}
+
+*Gospel for the Third Sunday of Advent (Year B) · [John 1:6–8, 19–28](https://bible.usccb.org/bible/readings/121326.cfm)*
+
+One of the most astounding things about the history of salvation is that God involves us in it. He makes us active participants in our own salvation. He gives the very people who ruined everything the strength, and the privilege, of helping to undo it.
+
+That is what we hear in Saint John the Baptist. They ask him who he is, and he answers, “I am not the Christ.” When they ask if he is Elijah, he says, “I am not.” When they ask if he is the Prophet, he says simply, “No.” The same refrain runs through his answers. I am not. In those simple words, John begins to undo so much of the destruction we have brought on ourselves. He begins to turn us back toward paradise.
+
+We were made in paradise. We were made to live there, free of death and suffering, to enjoy our lives in relationship with God and in right relationship with the created world. We were meant to rest in and rejoice in God’s creation, this material world that we know.
+
+We gave that all up. There in paradise, mysteriously, was the serpent. He knows the one rule God has given us. There is one tree whose fruit we must  not eat. And the serpent convinces us to eat it. Notice what he promises them if they eat the fruit. “You will be like gods.” He appeals to our pride, our desire to rise higher than what we have been given. Our first parents believe the lie. In their pride, they want to be like God, and they reach for what only God can give in his own time. So they fall. The whole world falls. And we are left to rebuild from nothing.
+
+God loves us, and so he does not abandon us. He lets human history play out. He lets our pride wreak havoc. Again and again, we try to make ourselves gods. Masters over one another. Masters over the forces of nature. Masters over life and death. Masters, ultimately, over the universe itself. Or at least we keep trying.
+
+And then God appears to a people in slavery. He appears in a burning bush. In Moses, humanity asks God a question. “What is your name?” God’s answer is not a name, but a revelation of his nature. I am. “I am who I am.” God’s very nature is to be. He is the Eternal One, the One who always is. He is beyond the sin and death and decay that mark the existence we know. He just is. Unique. Incomprehensible. Beyond our understanding.
+
+And that revelation shows how foolish the serpent’s offer was. How could anyone be like him? How could anyone be like the infinite and transcendent One who gives being and existence to everything else?
+
+Coming to terms with that is a fundamental part of lives and our spiritual journey. We are created. We are contingent. Everything we have is a gift from the One who is all. We are not necessary. We continue to exist because of his love, his goodwill, and his holding us in mind.
+
+That is what we hear in Saint John the Baptist’s response. I am not. John recognizes his own nature. His words give voice to the humility that belongs to us because it is the truth. I am contingent. I am not necessary. I am finite. And it is only because God himself desires it that I have any being at all.
+
+John begins to reverse the pride of our first parents with the humility we should all possess. But God does not stop there. He sees in us that desire for the infinite, that desire to be more. He placed it there himself. And he satisfies even that.
+
+John begins the reversal, and it comes to completion in the New Eve and the New Adam. In the yes of the Blessed Virgin Mary, her *fiat*, and in the death of Christ on a tree, what we reached for in paradise is finally given to us.
+
+Now we can be like gods. Through the grace offered to us in Christ, through the re-creation of our nature in him, we are given a share in the very nature of God. We could never possess that by nature. And the gift we receive after the Fall is greater even than what was given to us in our creation, in paradise.
+
+God implants within us a kind of restlessness, a desire for the infinite. Only his own free gift can satisfy it. That is the depth of his love for us. He transforms even our first sin into our salvation. That desire to be greater than what he made us to be is ultimately satisfied in his own time and in the right way. Yet it is given.
