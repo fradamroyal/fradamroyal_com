@@ -92,3 +92,35 @@ John begins the reversal, and it comes to completion in the New Eve and the New 
 Now we can be like gods. Through the grace offered to us in Christ, through the re-creation of our nature in him, we are given a share in the very nature of God. We could never possess that by nature. And the gift we receive after the Fall is greater even than what was given to us in our creation, in paradise.
 
 God implants within us a kind of restlessness, a desire for the infinite. Only his own free gift can satisfy it. That is the depth of his love for us. He transforms even our first sin into our salvation. That desire to be greater than what he made us to be is ultimately satisfied in his own time and in the right way. Yet it is given.
+
+## The Incarnation in Smallness {#fourth-reflection}
+
+*Gospel for the Fourth Sunday of Advent (Year B) · [Luke 1:26–38](https://bible.usccb.org/bible/readings/122026.cfm)*
+
+At last, we come to the Incarnation itself. We call this moment the Annunciation. We tend to speak of Christmas as the celebration of the Incarnation. At the Nativity of the Lord, the Incarnation becomes visible to us. And we carry that celebration through to Epiphany, when it becomes visible to the nations, represented by the Magi. These are the moments when the Incarnation is made manifest. But it begins here, at the Annunciation, when God takes on human flesh at his human conception.
+
+It begins in smallness. Invisible. In quiet. Almost no one knows. And that says something about humanity and about our God.
+
+If we tried to imagine how God would take on human flesh, I think we would expect him to come as someone powerful. A king, someone who already has great influence and a place on the world stage. Surely that would make his message easier to hear and to spread. God begins in quiet, out of the way. He reveals himself and makes himself physically present among nobodies.
+
+As far as the histories of the time are concerned, they really are nobodies. There are a few brief, and disputed, references to Jesus in surviving non-Christian histories. For the story of his life and work, we turn to our sacred texts, our sacred history. We might think that God coming in the flesh would be all over the headlines. We see the works Jesus will do in his earthly ministry and think that surely everyone would be writing them down, keeping them for posterity. But they don't.
+
+The whole history of salvation suggests that this is how God works. While he has great love and respect for humanity, his coming calls many of our choices into question, especially the choices of the powerful. And we do know what was going on among the powerful in those days. God took on human flesh, and the Roman Empire kept turning. There were wars and political crises. The rich and powerful carried on as they always had, and they made sure their deeds were recorded. Herod, or I should say the Herods, since there were several of them, went on governing, dealing with their problems, and building monuments to themselves.
+
+Life kept going just as it always had. The powerful were so consumed by their own supposed greatness and their own ideas that they could not see the very foundations shifting under them. The one who created the universe was among them. He was upending things. He was telling us that the poor, the meek, and the humble are blessed. It is precisely the forgotten ones who are blessed, and it is the lowly who will inherit the earth.
+
+Yes, in a small and unseen place, God begins his work unnoticed. He teaches. He heals. He drives away the powers of darkness. He dies. He rises again. And he calls to himself other small and unnoticed people, people no one had ever heard of. He gives them a mission. To go out and make the invisible visible. To proclaim what they have seen, what the rich and powerful missed. To take what was said in secret and announce it from the rooftops.
+
+And they do. That message spreads to every corner of the world. It conquers empires. It conquers nations. And it outlasts everything that happens in this world.
+
+That it all begins in smallness matters. It tells us something about ourselves and about God’s love for us. The chase for notoriety, the desire to leave our mark on history, is vanity. It cannot last. True greatness comes in smallness, in humbly submitting to the will of God and following the mission he gives us.
+
+The rich and powerful die. Their names are recorded in books, and still their influence over the world wanes and disappears. Who today cares what Augustus Caesar thought and how it applies to modern life? We care what Jesus Christ says. His thoughts, his words, and his actions live on in the hearts and minds of believers. Caesar’s ideas are confined to libraries and academic debate. The very quest for greatness undermines itself when it has no foundation in God. God works through smallness. He empowers it and gives it true greatness.
+
+And our call, as followers of Christ and as people who proclaim the Incarnation, is to embrace that smallness. To accept the life God has given us, and to accept the mission he gives us. We cannot see where it will lead. We struggle to see how our small acts, our efforts to be holy and to proclaim this message, can make any real difference. Yet they do.
+
+Nobodies spread the Gospel to the whole world. Their lives, their histories, their deeds and words are remembered forever before the throne of God and in the memory of the Church. In God’s great love for us, we all have our part to play. We nobodies are somebody because he loves us.
+
+The things of this world will pass. We need to strive only for the One who loves us and let his grace move us so that we become worthy of that love. No matter how little the world may value us and what we do, we know the One in whose eyes we have infinite value. We are worth his very life.
+
+And that is the mystery of the Incarnation. That is what we are here to celebrate and to proclaim to everyone.
