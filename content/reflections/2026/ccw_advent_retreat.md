@@ -1,7 +1,7 @@
 +++
 title = 'CCW Advent Retreat'
 description = 'A four-part Advent retreat sponsored by CCW, beginning with a reflection on the Incarnation and the way Jesus speaks to us through parables.'
-date = 2026-12-01
+date = 2026-12-01T11:24:10-06:00
 draft = false
 liturgical_season = 'advent'
 toc = true
