@@ -75,7 +75,7 @@ const EXCLUDED_AUTHORED_FIELDS = [
   "themes",
 ];
 const EXPECTED_SEASON_COUNTS = {
-  advent: 11,
+  advent: 12,
   christmas: 11,
   easter: 19,
   lent: 17,
@@ -1031,8 +1031,8 @@ test("every authored reading record is complete and uses an SBL citation", () =>
     result.records.forEach((record) => labels.add(record.label));
   });
 
-  assert.equal(sourcesWithReadings, 229);
-  assert.equal(totalRecords, 865);
+  assert.equal(sourcesWithReadings, 230);
+  assert.equal(totalRecords, 868);
   [1, 3, 4, 5, 8, 17].forEach((count) => assert.ok(recordCounts.has(count)));
   [
     "Responsorial Psalm",
@@ -1089,10 +1089,10 @@ test("every published homily has complete registered metadata", () => {
     readingCount += readings;
   });
 
-  assert.equal(publishedCount, 227);
+  assert.equal(publishedCount, 228);
   assert.deepEqual(seasonCounts, EXPECTED_SEASON_COUNTS);
-  assert.equal(readingCount, 863);
-  assert.equal(publishedOccasions.size, 150);
+  assert.equal(readingCount, 866);
+  assert.equal(publishedOccasions.size, 151);
   assert.deepEqual(
     [...registeredOccasionUsage].sort(),
     Object.keys(model.liturgical_occasions),
