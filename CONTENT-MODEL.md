@@ -31,7 +31,7 @@ alone.
 
 Add a new occasion only when a page needs it and no registered value expresses
 the same liturgy. Keep identifiers stable and add an accurate human label to
-the registry. The current published corpus uses 151 occasions across 228
+the registry. The current published corpus uses 152 occasions across 229
 homilies; every addition must remain deliberate and backed by a real content
 record, including a draft in progress. Registry membership never generates a
 hub automatically.
