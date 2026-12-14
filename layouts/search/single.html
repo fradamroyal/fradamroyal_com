@@ -1,0 +1,82 @@
+{{- define "main" -}}
+    {{- $catalog := partial "search-catalog.html" . -}}
+    {{- $client := site.SearchClient -}}
+    {{- if hugo.IsDevelopment -}}
+        {{/* Give reverted content its own URL during incremental server rebuilds. */}}
+        {{- $catalog = $catalog | fingerprint -}}
+    {{- else -}}
+        {{- $client = $client | minify | fingerprint -}}
+    {{- end -}}
+<div class="archive-search" data-catalog="{{ $catalog.RelPermalink }}" data-client="{{ $client.RelPermalink }}">
+    <form role="search" aria-label="Homilies and reflections" hidden>
+        <label for="archive-query">Search homilies and reflections by topic, phrase, or assigned reading.</label>
+        <div class="search-box">
+            <input type="search" id="archive-query" name="q" placeholder="Topic or passage" maxlength="200" autocomplete="off">
+            <button type="submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15l6 6"></path>
+                </svg>
+                Search
+            </button>
+        </div>
+        <p class="search-examples">
+            Try
+            <button type="button">forgiveness</button>
+            <button type="button">“prodigal son”</button>
+            <button type="button">John 9:1–41</button>
+        </p>
+        <div class="search-filters">
+            <label>Type
+                <select name="section">
+                    <option value="">All types</option>
+                    <option value="homilies">Homilies</option>
+                    <option value="reflections">Reflections</option>
+                </select>
+            </label>
+            <label>Season
+                <select name="season">
+                    <option value="">All seasons</option>
+                    {{- range $key, $entry := hugo.Data.content_model.liturgical_seasons }}
+                    <option value="{{ $key }}">{{ $entry.label }}</option>
+                    {{- end }}
+                </select>
+            </label>
+            <label>Occasion
+                <select name="occasion">
+                    <option value="">All occasions</option>
+                    {{- range $key, $entry := hugo.Data.content_model.liturgical_occasions }}
+                    <option value="{{ $key }}">{{ $entry.label }}</option>
+                    {{- end }}
+                </select>
+            </label>
+        </div>
+    </form>
+    <div class="search-heading" hidden>
+        <h2 id="search-title" tabindex="-1"></h2>
+        <button type="button" id="search-clear" hidden>Clear search</button>
+    </div>
+    <p class="search-status" role="status" aria-atomic="true"></p>
+    <button type="button" class="search-in-text" hidden>Look for this reference in the text</button>
+    <p class="search-fallback">
+        <noscript>Search requires JavaScript.</noscript> You can also browse
+        <a href="{{ (site.GetPage "/homilies").RelPermalink }}">homilies</a> and
+        <a href="{{ (site.GetPage "/reflections").RelPermalink }}">reflections</a> by year.
+    </p>
+    <ol class="search-results" aria-labelledby="search-title" role="list"></ol>
+    <nav class="search-pager" aria-label="Search results" hidden>
+        <button type="button" id="search-prev">← Previous</button>
+        <span></span>
+        <button type="button" id="search-next">Next →</button>
+    </nav>
+</div>
+    {{- $opts := dict "minify" (not hugo.IsDevelopment) "targetPath" "js/search.js" -}}
+    {{- $script := resources.Get "js/search.js" | js.Build $opts -}}
+    {{- if hugo.IsDevelopment }}
+<script src="{{ $script.RelPermalink }}" defer></script>
+    {{- else }}
+        {{- with $script | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+        {{- end }}
+    {{- end }}
+{{- end -}}

@@ -25,6 +25,21 @@
 /js/bible-reading-plan.*.js
   Cache-Control: public, max-age=31536000, immutable
 
+/js/search.*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/_search/client.min.*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/_search/c_*.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/_search/r_*.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/_search/f_*.json
+  Cache-Control: public, max-age=31536000, immutable
+
 /css/*.woff
   Cache-Control: public, max-age=31536000, immutable
 
