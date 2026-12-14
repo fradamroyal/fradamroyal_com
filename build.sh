@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-HUGO_VERSION=0.165.0
+HUGO_VERSION=0.172.2
 export TZ=America/Chicago
 
 build_work_dir=$(mktemp -d)

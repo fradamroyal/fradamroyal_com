@@ -17,7 +17,7 @@ const { tmpdir } = require("node:os");
 const { join, resolve } = require("node:path");
 
 const BUILD_SCRIPT = resolve(__dirname, "..", "build.sh");
-const HUGO_URL = "https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_0.165.0_linux-amd64.tar.gz";
+const HUGO_URL = "https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_0.172.2_linux-amd64.tar.gz";
 
 function siteBuild(events) {
   return events.find((event) => event.startsWith("hugo ") && !event.startsWith("hugo version "));
