@@ -315,6 +315,19 @@ function anchors(html) {
   return result;
 }
 
+function previewsFor(articleURL) {
+  const previews = [...pages].flatMap(([relativePath, html]) =>
+    elementsWithClass(html, "article", "post-preview")
+      .filter((candidate) => {
+        const [titleLink] = anchors(candidate.html);
+        return titleLink && new URL(titleLink.href, generatedURL(relativePath)).href === articleURL;
+      })
+      .map((preview) => ({ preview, relativePath })),
+  );
+  assert.ok(previews.length > 0, `Expected a generated preview for ${articleURL}.`);
+  return previews;
+}
+
 function structuredData(html, relativePath) {
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((match) => {
@@ -1064,25 +1077,45 @@ test("structured readings render on homilies and opt-in reflections", () => {
   );
 });
 
-test("optional reflection readings stay out of previews and feeds", () => {
+test("homily previews and feeds link to the scrutiny headings in the original articles", () => {
+  for (const [slug, id] of [
+    ["fourth_sunday_lent", "the-second-scrutiny"],
+    ["fifth_sunday_lent", "the-third-scrutiny"],
+  ]) {
+    const path = `homilies/2025/${slug}/index.html`;
+    const articleURL = generatedURL(path);
+    const target = `${articleURL}#${id}`;
+    elementWithID(page(path), "h2", id, path);
+
+    for (const { preview, relativePath } of previewsFor(articleURL)) {
+      const base = generatedURL(relativePath);
+      assert.ok(
+        anchors(preview.html).some(({ href }) => new URL(href, base).href === target),
+        `Expected the preview in ${relativePath} to link to ${target}.`,
+      );
+    }
+    for (const feedPath of ["index.xml", "homilies/2025/index.xml"]) {
+      const feed = readFileSync(join(BUILD_ROOT, feedPath), "utf8");
+      const item = feed.match(/<item>[\s\S]*?<\/item>/gi)
+        ?.find((entry) => entry.includes(`<link>${articleURL}</link>`));
+      assert.ok(item, `Expected ${articleURL} in ${feedPath}.`);
+      assert.ok(
+        anchors(decodeHTML(item)).some(({ href }) => href === target),
+        `Expected an absolute link to ${target} in ${feedPath}.`,
+      );
+    }
+  }
+});
+
+test("reflection previews and feeds use the authored summary and omit optional readings", () => {
   const articlePath =
     "reflections/2024/widow_ministry_reflection/index.html";
   const articleURL = generatedURL(articlePath);
   const archivePath = "reflections/2024/index.html";
   const forbidden = ["homily-readings", "Gospel:", "Luke 7:11–17"];
-  const previews = [...pages].flatMap(([relativePath, html]) =>
-    elementsWithClass(html, "article", "post-preview")
-      .filter((candidate) =>
-        anchors(candidate.html).some(
-          (anchor) =>
-            new URL(anchor.href, generatedURL(relativePath)).href === articleURL,
-        ),
-      )
-      .map((preview) => ({ preview, relativePath })),
-  );
-  assert.ok(previews.length > 0, `Expected a generated preview for ${articleURL}.`);
-
-  previews.forEach(({ preview, relativePath }) => {
+  const summaryOpening = "At the gates of Nain, Jesus meets a widow";
+  previewsFor(articleURL).forEach(({ preview, relativePath }) => {
+    assert.ok(textContent(preview.innerHTML).includes(summaryOpening), relativePath);
     forbidden.forEach((marker) => {
       assert.equal(
         preview.html.includes(marker),
@@ -1116,6 +1149,7 @@ test("optional reflection readings stay out of previews and feeds", () => {
         assert.ok(title, `Expected ${articleURL} in ${relativePath} to have a title.`);
         assert.equal(decodeHTML(title[1].trim()), "Widow Ministry Reflection");
         const item = decodeHTML(match[1]);
+        assert.ok(item.includes(summaryOpening), relativePath);
         forbidden.forEach((marker) => {
           assert.equal(
             item.includes(marker),

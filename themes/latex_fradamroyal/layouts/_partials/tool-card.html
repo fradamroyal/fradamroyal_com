@@ -3,7 +3,7 @@
 {{- $titleID := printf "tool-card-title-%d" $number -}}
 {{- $category := $page.Params.tool_category | default "Utility" -}}
 {{- $cardMark := $page.Params.card_mark | default "Instrumentum" -}}
-{{- $summary := $page.Params.summary | default ($page.Summary | plainify) -}}
+{{- $summary := or $page.RawSummary ($page.Summary | plainify) -}}
 {{- if not $summary -}}
     {{- $summary = $page.Plain | truncate 220 -}}
 {{- end -}}

@@ -1,8 +1,8 @@
 {{/* One description fallback shared by ordinary metadata and JSON-LD. */}}
 {{- $page := . -}}
-{{- $description := strings.TrimSpace (htmlUnescape (plainify (default "" $page.Params.description))) -}}
+{{- $description := strings.TrimSpace (htmlUnescape (plainify $page.Description)) -}}
 {{- if not $description -}}
-    {{- $description = strings.TrimSpace (htmlUnescape (plainify (default "" $page.Params.summary))) -}}
+    {{- $description = strings.TrimSpace (htmlUnescape (plainify $page.RawSummary)) -}}
 {{- end -}}
 {{- if and (not $description) $page.IsPage -}}
     {{- $description = strings.TrimSpace (htmlUnescape (plainify $page.Summary)) -}}

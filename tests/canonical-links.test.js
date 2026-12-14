@@ -220,7 +220,7 @@ function page(relativePath) {
 test.before(() => {
   const build = spawnSync(
     "hugo",
-    ["--gc", "--minify", "--destination", BUILD_ROOT],
+    ["--gc", "--minify", "--panicOnWarning", "--destination", BUILD_ROOT],
     {
       cwd: REPOSITORY_ROOT,
       encoding: "utf8",
@@ -389,7 +389,7 @@ test("priority pages expose distinct descriptions aligned with structured data",
   assert.equal(application.description, expectations.get("tools/bible-reading-plan/index.html"));
 });
 
-test("legacy reflection content keeps its body-derived description fallback", () => {
+test("a reflection without a description falls back to its front matter summary", () => {
   const siteFallback =
     "A collection of homilies and reflections to, hopefully, inspire and guide your faith.";
   const expectations = new Map([
