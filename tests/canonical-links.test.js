@@ -333,6 +333,10 @@ test("home and the main sections expose distinct, descriptive document titles", 
       "tools/index.html",
       { title: "Catholic Scripture Tools | Fr. Adam Royal", heading: "Tools" },
     ],
+    [
+      "search/index.html",
+      { title: "Search Homilies and Reflections | Fr. Adam Royal", heading: "Search" },
+    ],
   ]);
 
   expectations.forEach((expected, relativePath) => {
@@ -359,6 +363,10 @@ test("priority pages expose distinct descriptions aligned with structured data",
     [
       "reflections/index.html",
       "Explore Catholic reflections by Rev. Adam Royal on Scripture and the life of faith, with recent writing and archives organized by year.",
+    ],
+    [
+      "search/index.html",
+      "Search Rev. Adam Royal’s Catholic homilies and reflections by topic, Scripture passage, liturgical season, or occasion.",
     ],
     [
       "tools/index.html",

@@ -1,0 +1,16 @@
+{{/* Keep the reading and filter data keyed to public URLs, independent of Hugo's internal search IDs. */}}
+{{- $articles := slice -}}
+{{- $pages := where site.RegularPages "Section" "in" (slice "homilies" "reflections") -}}
+{{- range $pages.ByDate.Reverse -}}
+    {{- $articles = $articles | append (dict
+        "url" .RelPermalink
+        "title" .Title
+        "date" (.Date.Format "2006-01-02")
+        "section" .Section
+        "summary" (partial "structured-data/description.html" . | truncate 180)
+        "season" (.Params.liturgical_season | default "")
+        "occasion" (.Params.liturgical_occasion | default "")
+        "readings" (partial "structured-data/readings.html" .Params.readings)
+    ) -}}
+{{- end -}}
+{{- return resources.FromString "_search/articles.json" (jsonify $articles) -}}

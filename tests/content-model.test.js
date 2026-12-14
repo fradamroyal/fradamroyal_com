@@ -1285,13 +1285,26 @@ test("Two Resurrections exposes verified image facts without changing its assets
   });
 });
 
-test("corpus metadata is byte-neutral across the complete generated site", () => {
+test("only the search catalog's season and occasion values depend on homily metadata", () => {
   const candidate = outputDigests(BUILD_ROOT);
   const neutral = outputDigests(NEUTRAL_BUILD_ROOT);
+  const catalog = "_search/articles.json";
   assert.deepEqual([...candidate.keys()], [...neutral.keys()]);
   candidate.forEach((digest, path) => {
+    if (path === catalog) return;
     assert.equal(digest, neutral.get(path), `Expected ${path} not to depend on corpus metadata.`);
   });
+
+  const readCatalog = (root) => JSON.parse(readFileSync(join(root, catalog), "utf8"));
+  const articles = readCatalog(BUILD_ROOT);
+  assert.notEqual(candidate.get(catalog), neutral.get(catalog));
+  const stripped = articles.map((article) => {
+    if (article.section !== "homilies") return article;
+    assert.ok(Object.hasOwn(model.liturgical_seasons, article.season), article.url);
+    assert.ok(Object.hasOwn(model.liturgical_occasions, article.occasion), article.url);
+    return { ...article, season: "", occasion: "" };
+  });
+  assert.deepEqual(stripped, readCatalog(NEUTRAL_BUILD_ROOT));
 });
 
 test("corpus metadata does not leak into pages, summaries, feeds, or hub URLs", () => {

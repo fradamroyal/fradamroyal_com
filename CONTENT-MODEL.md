@@ -1,7 +1,7 @@
 # Controlled Content Metadata
 
-This contract defines the small set of authored metadata that may support
-future discovery across homilies and reflections. The machine-readable source
+This contract defines the authored metadata used to find homilies and
+reflections. The machine-readable source
 of truth is [`data/content_model.json`](data/content_model.json). Adding a value
 to that registry does not create a page or make the value indexable.
 
@@ -50,6 +50,21 @@ hub automatically.
   A speculative theme list would be another uncontrolled taxonomy.
 - Do not use `categories`, `tags`, or `series`. Their Hugo output kinds remain
   disabled.
+
+## Archive search
+
+The search page at `/search/` uses Hugo’s search index for words, quoted
+phrases, and links to matching headings. A companion catalog at
+`/_search/articles.json` supplies the publication date, section, description,
+readings, and optional season and occasion identifiers for the same articles.
+Filter labels come from the registry. Search terms, filters, and the selected
+results page stay in the URL fragment. They create no additional pages,
+canonical URLs, or sitemap entries.
+
+A Scripture reference such as `John 9:1–41` searches the assigned readings,
+including responsorial psalms. Exact passages come first, followed by readings
+that overlap the requested verses. A book name alone searches the text.
+The existing related-homily links still require exact shared readings.
 
 ## Hub eligibility
 

@@ -28,6 +28,16 @@ disableAliases = true
 [outputs]
   home = ['html', 'rss', 'redirects']
 
+[search]
+  enable = true
+  fragments = true
+  [[search.includes]]
+    kind = 'page'
+    path = '/homilies/**'
+  [[search.includes]]
+    kind = 'page'
+    path = '/reflections/**'
+
 [params]
   description = "A collection of homilies and reflections to, hopefully, inspire and guide your faith."
   mainSections = ['reflections', 'homilies']
@@ -59,6 +69,10 @@ disableAliases = true
     name = 'Tools'
     pageRef = '/tools'
     weight = 40
+  [[menus.main]]
+    name = 'Search'
+    pageRef = '/search'
+    weight = 50
 
 [taxonomies]
   category = "categories"

@@ -813,6 +813,7 @@ test("low-value crawl surfaces are absent while canonical content remains indexe
     "about/index.html",
     "homilies/index.html",
     "reflections/index.html",
+    "search/index.html",
     "tools/index.html",
     "tools/bible-reading-plan/index.html",
     ...[...REQUIRED_YEAR_ARCHIVES].flatMap(([section, years]) =>
