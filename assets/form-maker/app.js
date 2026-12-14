@@ -1311,7 +1311,7 @@ I give my child permission to attend ___
       return ctx.measureText(text).width;
     });
   }
-  function render(plan, calibrate2) {
+  function render(plan, calibrate2, preview) {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) throw new Error("Canvas is unavailable in this browser.");
@@ -1322,12 +1322,14 @@ I give my child permission to attend ___
     if (pixels2 * rows > 16e6 || rows > 16384) {
       throw new Error("This section is too tall for a single picture. Try an editable export or split it into shorter sections.");
     }
-    canvas.width = pixels2;
-    canvas.height = rows;
+    const scale = preview ? preview.pixels / preview.originalWidth : 1;
+    canvas.width = preview?.pixels ?? pixels2;
+    canvas.height = Math.max(1, Math.round(rows * scale));
     ctx.fillStyle = "white";
-    ctx.fillRect(0, 0, pixels2, rows);
-    ctx.scale(pixels2 / plan.width, dpi / pointsPerInch);
-    ctx.lineWidth = 0.5;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const verticalScale = canvas.height / rows * dpi / pointsPerInch;
+    ctx.scale(scale * pixels2 / plan.width, verticalScale);
+    ctx.lineWidth = Math.max(0.5, 0.75 / verticalScale);
     ctx.strokeStyle = ctx.fillStyle = "#000";
     ctx.lineCap = "square";
     ctx.beginPath();
@@ -1357,17 +1359,6 @@ I give my child permission to attend ___
     }
     const description = plan.texts.map((item) => item.text).join(" · ");
     return { width: width2, height, canvas, description };
-  }
-  function previewAtWidth(original, width2) {
-    if (width2 >= original.width) return original;
-    const preview = document.createElement("canvas");
-    preview.width = width2;
-    preview.height = Math.max(1, Math.round(original.height * width2 / original.width));
-    const ctx = preview.getContext("2d", { alpha: false });
-    if (!ctx) return original;
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(original, 0, 0, preview.width, preview.height);
-    return preview;
   }
   async function encode(canvas) {
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
@@ -1443,7 +1434,7 @@ I give my child permission to attend ___
   var currentSample = sample.value;
   var fileName = currentSample;
   var openedSource = source.value;
-  function changeWidth(inches, tight = !pad.checked) {
+  function changeWidth(inches, tight) {
     const line = "@width " + inches + "in" + (tight ? " tight" : "");
     source.value = /^\s*@width\b[^\n]*/.test(source.value) ? source.value.replace(/^\s*@width\b[^\n]*/, line) : line + "\n" + source.value;
   }
@@ -1498,13 +1489,14 @@ I give my child permission to attend ___
   });
   new ResizeObserver(lineNumbers).observe(source);
   function resizePreview() {
-    if (!printCanvas || !paper.clientWidth) return;
+    if (!printCanvas || !editable || !paper.clientWidth) return;
     const pixels2 = Math.min(printCanvas.width, Math.round(paper.clientWidth * window.devicePixelRatio));
     if (paper.querySelector("canvas")?.width === pixels2) return;
     drawRuler(pictureWidth, paper.clientWidth);
-    paper.replaceChildren(previewAtWidth(printCanvas, pixels2));
+    const preview = pixels2 === printCanvas.width ? printCanvas : render(editable, calibrate.checked, { pixels: pixels2, originalWidth: printCanvas.width }).canvas;
+    paper.replaceChildren(preview);
   }
-  new ResizeObserver(resizePreview).observe(paper);
+  new ResizeObserver(() => requestAnimationFrame(resizePreview)).observe(paper);
   function feedback(text) {
     status.textContent = editorStatus.textContent = text;
   }
@@ -1736,12 +1728,13 @@ I give my child permission to attend ___
   source.addEventListener("input", scheduleRefresh);
   width.addEventListener("input", () => {
     const inches = width.valueAsNumber;
-    changeWidth(Number.isFinite(inches) ? inches : "");
+    const tight = /^\s*@width\b[^\n]*\btight\b/.test(source.value);
+    changeWidth(Number.isFinite(inches) ? inches : "", tight);
     refresh();
   });
   calibrate.addEventListener("change", refresh);
   pad.addEventListener("change", () => {
-    changeWidth(width.valueAsNumber);
+    changeWidth(width.valueAsNumber, !pad.checked);
     refresh();
   });
   get("help").addEventListener("click", () => guide.showModal());

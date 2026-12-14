@@ -37,6 +37,32 @@ function position(chapter, verse, part, end = false) {
   return (chapter * 1000 + verse) * 10 + offset;
 }
 
+// At the end of a verse, skip empty NABRE verse markers and chapter breaks.
+function nextPosition(end, index) {
+  if (end % 10 !== 9) return end + 1;
+  let chapter = Math.floor(end / 10000);
+  let verse = Math.floor(end / 10) % 1000 + 1;
+  if (verse > VERSE_COUNTS[index][chapter - 1]) {
+    chapter++;
+    verse = 1;
+  }
+  if (OMITTED_VERSE_MARKERS[`${index}:${chapter}`]?.includes(verse)) verse++;
+  // Both a complete verse and a segment beginning with part a are adjacent.
+  return position(chapter, verse, "a");
+}
+
+// Merge adjacent and overlapping segments, preserving gaps and verse parts.
+// For example, Ps 145:17–18, 19–20, 21 covers exactly Ps 145:17–21.
+function coverage(ranges, index) {
+  const merged = [];
+  for (const [start, end] of ranges.sort(([a], [b]) => a - b)) {
+    const last = merged.at(-1);
+    if (last && start <= nextPosition(last[1], index)) last[1] = Math.max(last[1], end);
+    else merged.push([start, end]);
+  }
+  return merged;
+}
+
 // Esther interleaves lettered additions with its numbered chapters. Match the
 // chapter labels used in the reading plan, in that same order.
 function chapterNumber(book, label) {
@@ -56,7 +82,7 @@ function parsePassage(text, index) {
       const first = chapterNumber(book, span[1]);
       const last = span[2] ? chapterNumber(book, span[2]) : first;
       if (!first || !last || last < first || last > counts.length) return null;
-      ranges.push([position(first, 1), position(last, 999)]);
+      ranges.push([position(first, 1), position(last, 999, "", true)]);
       continue;
     }
 
@@ -88,7 +114,7 @@ function parsePassage(text, index) {
       chapter = endChapter;
     }
   }
-  return ranges;
+  return coverage(ranges, index);
 }
 
 function parseReference(text) {

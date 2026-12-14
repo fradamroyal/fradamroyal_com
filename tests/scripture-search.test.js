@@ -61,6 +61,23 @@ test("complete verses, partial verses and discontinuous readings preserve gaps",
   check("Psalm 98:3bc", "Ps 98:3cd–4", 1);
 });
 
+test("exact coverage is independent of grouping, chapter breaks and empty markers", () => {
+  check("Ps 145:17–21", "Ps 145:17–18, 19–20, 21", 2);
+  check("Ps 98:1–6", "Ps 98:1, 2–3ab, 3cd–4, 5–6", 2);
+  check("Ps 98:1–6", "Ps 98:1, 2–3, 3–4, 5–6", 2);
+  check("Ps 98:1–6", "Ps 98:1, 2–3ab, 3d–4, 5–6", 1);
+  check("Ps 145:17–21", "Ps 145:17–18, 20–21", 1);
+  check("Isa 38:10–12abcd, 16", "Isa 38:10, 11, 12abcd, 16", 2);
+  check("Isa 38:10–12abcd, 16", "Isa 38:10, 11, 12bcd, 16", 1);
+  check("Gen 1–3", "Gen 1; 2; 3", 2);
+  check("John 9", "John 9:1–41", 1);
+  check("Mark 1:45–2:2", "Mark 1:45; 2:1–2", 2);
+  check("Mark 1:45", "Mark 2:1", 0);
+  check("Luke 17:35–37", "Luke 17:35, 37", 2);
+  check("Wisdom 11:26–12:3", "Wis 11:26; 12:2–3", 2);
+  check("Wisdom 11:26", "Wis 12:1–2", 0);
+});
+
 test("empty NABRE verse markers cannot produce a reading match", () => {
   check("Luke 17:36", "Luke 17:26–37", 0);
   check("Luke 23:17", "Luke 22:14–23:56", 0);
@@ -99,7 +116,7 @@ test("ordinary text, incomplete locators, invalid verses and backwards ranges ar
     "love in John 3:16", "John 3:16 today", "John 3:", "John 3::16", "John 3:1,",
     "John 0:1", "John 22:1", "John 9:42", "Luke 15:0", "1 John 1:1aa",
     "1 John 1:1ac", "1 John 1:1b-1a", "Jn 4:1-3:16", "Genesis 3-1",
-    "Matt 5:12–1", "Jude 25-2", "John 9:" + "1".repeat(5000),
+    "Matt 5:12–1", "Jude 25-2", "Luke 17:37-36", "John 9:" + "1".repeat(5000),
   ]) {
     assert.equal(parseReference(query), null, String(query));
   }

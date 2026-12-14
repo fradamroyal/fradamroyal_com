@@ -62,8 +62,11 @@ results page stay in the URL fragment. They create no additional pages,
 canonical URLs, or sitemap entries.
 
 A Scripture reference such as `John 9:1–41` searches the assigned readings,
-including responsorial psalms. Exact passages come first, followed by readings
-that overlap the requested verses. A book name alone searches the text.
+including responsorial psalms. Exact passages come first, including readings
+split into consecutive groups of verses. Partial matches follow. A book name
+alone searches the text. For a quoted reference, the catalog supplies short
+excerpts by heading to distinguish verse numbers such as `Mark 13:3` and
+`Mark 13:33` in the article text.
 The existing related-homily links still require exact shared readings.
 
 ## Hub eligibility

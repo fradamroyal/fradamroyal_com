@@ -504,6 +504,29 @@ test("Form Maker publishes its workspace, offline download and licenses", () => 
   }
 });
 
+test("the offline ZIP embeds the same Form Maker editor, fonts and notices as the site", () => {
+  const archive = join(BUILD_ROOT, "form-maker", "form-maker.zip");
+  const unpack = (...args) => {
+    const result = spawnSync("unzip", args, { encoding: "utf8" });
+    assert.equal(result.status, 0, result.error?.message || result.stderr);
+    return result.stdout;
+  };
+  assert.equal(unpack("-Z1", archive).trim(), "Form Maker.html");
+  const html = unpack("-p", archive, "Form Maker.html");
+  const directory = join(REPOSITORY_ROOT, "assets", "form-maker");
+  const read = (name) => readFileSync(join(directory, name), "utf8");
+  for (const file of ["app.js", "editor.html", "licenses.txt"]) {
+    assert.ok(html.includes(read(file)), file);
+  }
+  // Standalone font declarations use data URLs. The editor rules are shared.
+  const styles = read("style.css").replace(/^@font-face.*$/gm, "").trim();
+  assert.ok(html.includes(styles));
+  for (const font of readdirSync(directory).filter((file) => file.endsWith(".woff2"))) {
+    const data = readFileSync(join(directory, font)).toString("base64");
+    assert.ok(html.includes("data:font/woff2;base64," + data), font);
+  }
+});
+
 test("project archetypes prompt authors for a search description", () => {
   [
     "archetypes/default.md",

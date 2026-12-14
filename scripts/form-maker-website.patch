@@ -1,0 +1,131 @@
+diff --git original/src/app.ts updated/src/app.ts
+index 9fa6862..1afa04c 100644
+--- original/src/app.ts
++++ updated/src/app.ts
+@@ -3,5 +3,5 @@ import { LayoutError, type Layout } from './layout'
+ import { editableDocx } from './docx'
+ import { copyEditable } from './clipboard'
+-import { loadFonts, measureSection, render, encode, fitColumn, clipboardHTML, previewAtWidth } from './render'
++import { loadFonts, measureSection, render, encode, fitColumn, clipboardHTML } from './render'
+
+ const root = document.getElementById('form-maker')!
+@@ -47,5 +47,5 @@ let fileName = currentSample
+ let openedSource = source.value
+
+-function changeWidth(inches: number | '', tight = !pad.checked) {
++function changeWidth(inches: number | '', tight: boolean) {
+   const line = '@width ' + inches + 'in' + (tight ? ' tight' : '')
+   source.value = /^\s*@width\b[^\n]*/.test(source.value)
+@@ -113,11 +113,14 @@ new ResizeObserver(lineNumbers).observe(source)
+
+ function resizePreview() {
+-  if (!printCanvas || !paper.clientWidth) return
++  if (!printCanvas || !editable || !paper.clientWidth) return
+   const pixels = Math.min(printCanvas.width, Math.round(paper.clientWidth * window.devicePixelRatio))
+   if (paper.querySelector('canvas')?.width === pixels) return
+   drawRuler(pictureWidth, paper.clientWidth)
+-  paper.replaceChildren(previewAtWidth(printCanvas, pixels))
++  const preview = pixels === printCanvas.width ? printCanvas :
++    render(editable, calibrate.checked, { pixels, originalWidth: printCanvas.width }).canvas
++  paper.replaceChildren(preview)
+ }
+-new ResizeObserver(resizePreview).observe(paper)
++// Replacing the canvas changes the observed height. Let the current layout finish first.
++new ResizeObserver(() => requestAnimationFrame(resizePreview)).observe(paper)
+
+ // Only one copy is visible to assistive technology. On small screens the
+@@ -381,10 +384,12 @@ width.addEventListener('input', () => {
+   // Let the same parser validate typed and hand-written widths. Leaving the
+   // last accepted digit in the source would silently export the wrong size.
+-  changeWidth(Number.isFinite(inches) ? inches : '')
++  // A later row may have prevented layout from updating the padding checkbox.
++  const tight = /^\s*@width\b[^\n]*\btight\b/.test(source.value)
++  changeWidth(Number.isFinite(inches) ? inches : '', tight)
+   refresh()
+ })
+ calibrate.addEventListener('change', refresh)
+ pad.addEventListener('change', () => {
+-  changeWidth(width.valueAsNumber)
++  changeWidth(width.valueAsNumber, !pad.checked)
+   refresh()
+ })
+diff --git original/src/render.ts updated/src/render.ts
+index 877e999..8f5f1d8 100644
+--- original/src/render.ts
++++ updated/src/render.ts
+@@ -27,5 +27,5 @@ export function measureSection(source: string) {
+
+ // Measure and draw in points. Only this transform sets the physical pixel size.
+-export function render(plan: Layout, calibrate: boolean) {
++export function render(plan: Layout, calibrate: boolean, preview?: { pixels: number; originalWidth: number }) {
+   const canvas = document.createElement('canvas')
+   const ctx = canvas.getContext('2d', { alpha: false })
+@@ -38,10 +38,15 @@ export function render(plan: Layout, calibrate: boolean) {
+     throw new Error('This section is too tall for a single picture. Try an editable export or split it into shorter sections.')
+   }
+-  canvas.width = pixels
+-  canvas.height = rows
++  // Draw the preview directly from the same geometry. Downsampling the PNG
++  // can omit entire dividers in Brave, even with high-quality smoothing.
++  const scale = preview ? preview.pixels / preview.originalWidth : 1
++  canvas.width = preview?.pixels ?? pixels
++  canvas.height = Math.max(1, Math.round(rows * scale))
+   ctx.fillStyle = 'white'
+-  ctx.fillRect(0, 0, pixels, rows)
+-  ctx.scale(pixels / plan.width, dpi / pointsPerInch)
+-  ctx.lineWidth = 0.5
++  ctx.fillRect(0, 0, canvas.width, canvas.height)
++  const verticalScale = canvas.height / rows * dpi / pointsPerInch
++  ctx.scale(scale * pixels / plan.width, verticalScale)
++  // Keep a fitted hairline visible. The 300 ppi export retains half-point rules.
++  ctx.lineWidth = Math.max(0.5, 0.75 / verticalScale)
+   ctx.strokeStyle = ctx.fillStyle = '#000'
+   ctx.lineCap = 'square'
+@@ -75,18 +80,4 @@ export function render(plan: Layout, calibrate: boolean) {
+ }
+
+-// CSS scaling alone can skip an entire half-point divider on a small
+-// screen. Resample from the original for every size, including zoom.
+-export function previewAtWidth(original: HTMLCanvasElement, width: number) {
+-  if (width >= original.width) return original
+-  const preview = document.createElement('canvas')
+-  preview.width = width
+-  preview.height = Math.max(1, Math.round(original.height * width / original.width))
+-  const ctx = preview.getContext('2d', { alpha: false })
+-  if (!ctx) return original
+-  ctx.imageSmoothingQuality = 'high'
+-  ctx.drawImage(original, 0, 0, preview.width, preview.height)
+-  return preview
+-}
+-
+ export async function encode(canvas: HTMLCanvasElement) {
+   const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'))
+diff --git original/tests/browser.mjs updated/tests/browser.mjs
+index eee3d6a..ea0cdc4 100644
+--- original/tests/browser.mjs
++++ updated/tests/browser.mjs
+@@ -148,5 +148,5 @@ try {
+     const ctx = canvas.getContext('2d')
+     // The example has seven equal rows. Scan an empty strip on the right
+-    // to catch a thin rule disappearing when the preview is downsampled.
++    // to catch a thin rule disappearing when the preview is fitted to the panel.
+     const strip = ctx.getImageData(canvas.width - 6, 0, 1, canvas.height).data
+     const rules = Array.from({ length: 8 }, (_, n) => {
+@@ -261,7 +261,14 @@ try {
+   assert.equal(await width.getAttribute('aria-invalid'), null)
+   assert.match(await documentXML(), /<w:tblW w:w="9360"/)
+-  await source.fill('@width 2in\nFirst | Second | Third')
+-  await page.waitForSelector('#notice:not([hidden])')
+-  assert.equal(await width.inputValue(), '2', 'Keep the width synchronized on a later line error')
++  // A row too wide to render must not inherit the previous design's padding.
++  for (const [setting, expected] of [[' tight', 1650], ['', 1950]]) {
++    await source.fill('@width 2in' + setting + '\nFirst | Second | Third')
++    await page.waitForSelector('#notice:not([hidden])')
++    assert.equal(await width.inputValue(), '2', 'Keep the width synchronized on a later line error')
++    await width.fill('5.5')
++    await ready()
++    assert.equal((await pixels())[0], expected)
++    assert.equal((await source.inputValue()).split('\n')[0], '@width 5.5in' + setting)
++  }
+   await source.fill('@width 5.375in\nName | Date')
+   await ready()

@@ -57,6 +57,7 @@ test("the main menu links to the search page and only that page loads the app", 
   assert.match(page, /<form role=search [^>]*hidden>/);
   assert.match(page, /<script src=\/js\/search\.[\da-f]+\.js integrity="sha256-/);
   assert.match(page, /data-client=\/_search\/client\.min\.[\da-f]+\.js/);
+  assert.match(page, /<noscript><p>Search requires JavaScript\.<\/p><\/noscript>/);
   assert.match(page, /class=search-fallback>[^]*?href=\/homilies\/>[^]*?href=\/reflections\/>/);
   assert.doesNotMatch(read("index.xml"), /<link>https:\/\/fradamroyal\.com\/search\/<\/link>/);
   for (const path of ["index.html", "tools/index.html", "about/index.html", LENT_2025 + "index.html"]) {
@@ -166,6 +167,33 @@ test("quoted references search the article text even without assigned readings",
   const text = await searchArticles(articles, { q: "“Mark 13:33–37”", section }, client.search);
   const match = text.results.find(({ article }) => article.url === retreat);
   assert.ok(match.headings.some(({ url }) => url === retreat + "#first-reflection"));
+});
+
+test("quoted references verify whole numbers within each matching section", async () => {
+  const retreat = "/reflections/2026/ccw_advent_retreat/";
+  const find = async (q, url = retreat) => {
+    const { results } = await searchArticles(articles, { q }, client.search);
+    return results.find(({ article }) => article.url === url);
+  };
+  for (const query of ['"Mark 13:3"', 'Advent “Mark 13:3”', '"Mark 13:3" "parable"']) {
+    assert.equal(await find(query), undefined, query);
+  }
+  const first = await find('Advent “Mark 13:33”');
+  assert.deepEqual(first.headings.map(({ anchor }) => anchor), ["first-reflection"]);
+  const second = await find('"Mark 1"');
+  assert.deepEqual(second.headings.map(({ anchor }) => anchor), ["second-reflection"]);
+  assert.match(second.snippet, /Mark 1:1–8/);
+  assert.ok(await find('"1 Kings 19:13"', "/homilies/2025/mary_mother_of_god/"));
+  assert.ok(await find('"1 Sam 18:7-9"', "/reflections/2025/envy_kindness_franciscan/"));
+  assert.ok(await find('"Luke 3:1–6"', "/reflections/2024/advent_by_candlelight/"));
+});
+
+test("a Psalm grouped in consecutive segments ranks above partial readings", async () => {
+  const { results } = await searchArticles(articles, { q: "Ps 145:17–21" });
+  assert.ok(results.some(({ rank }) => rank === 1));
+  assert.equal(results[0].rank, 2);
+  assert.ok(results.some(({ rank, readings }) => rank === 2 &&
+    readings.some(({ citation }) => citation === "Ps 145:17–18, 19–20, 21")));
 });
 
 test("exact readings rank first, with multiple overlapping readings grouped under one article", async () => {

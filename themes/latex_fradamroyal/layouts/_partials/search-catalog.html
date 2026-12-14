@@ -11,6 +11,7 @@
         "season" (.Params.liturgical_season | default "")
         "occasion" (.Params.liturgical_occasion | default "")
         "readings" (partial "structured-data/readings.html" .Params.readings)
+        "mentions" (partial "search-mentions.html" .)
     ) -}}
 {{- end -}}
 {{- return resources.FromString "_search/articles.json" (jsonify $articles) -}}

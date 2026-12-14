@@ -1,0 +1,25 @@
+{{/* Hugo prefix-matches even quoted numbers. Keep short runs of words and
+     numbers by heading so the browser can verify a reference in the right
+     section without downloading the article. */}}
+{{- $locator := `(?:[1-3]\s*)?(?:[A-Za-z]+\.?\s+){0,4}[A-Za-z]+\.?\s*(?:\d+|[A-F]:\d+)[a-e]*(?:\s*[:.,;–—-]\s*\d+[a-e]*)*` -}}
+{{- $mentions := dict -}}
+{{- $anchor := "" -}}
+{{/* Split the rendered body into alternating text and heading IDs. */}}
+{{- $body := replaceRE `<h[1-6]\b[^>]*\bid="([^"]+)"[^>]*>` "\x00$1\x00" .Content -}}
+{{- range $i, $part := split $body "\x00" -}}
+    {{- if modBool $i 2 -}}
+        {{- $text := plainify $part -}}
+        {{- if eq $i 0 -}}
+            {{- $text = delimit (slice $.Title $.Description $text) "\n" -}}
+        {{- end -}}
+        {{- if not (findRE `\d` $text 1) -}}
+            {{- continue -}}
+        {{- end -}}
+        {{- with findRE $locator $text -}}
+            {{- $mentions = merge $mentions (dict $anchor (delimit . " ")) -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $anchor = $part -}}
+    {{- end -}}
+{{- end -}}
+{{- return $mentions -}}

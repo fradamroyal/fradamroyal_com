@@ -8,9 +8,9 @@ const root = document.querySelector(".archive-search");
 const form = root.querySelector("form");
 const input = form.elements.q;
 const filters = Array.from(form.querySelectorAll("select"));
-const occasions = Array.from(form.elements.occasion.options).slice(1)
-  .sort((a, b) => a.label.localeCompare(b.label, "en"));
-form.elements.occasion.append(...occasions);
+const occasion = form.elements.occasion;
+const [allOccasions, ...occasions] = occasion.options;
+occasions.sort((a, b) => a.label.localeCompare(b.label, "en"));
 const fallback = root.querySelector(".search-fallback");
 const title = root.querySelector("#search-title");
 const clear = root.querySelector("#search-clear");
@@ -95,17 +95,22 @@ function narrowOccasions(articles, criteria) {
     .filter(({ section, season }) => (!criteria.section || section === criteria.section)
       && (!criteria.season || season === criteria.season))
     .map((article) => article.occasion));
-  for (const option of occasions) {
-    const hide = option.value !== criteria.occasion && !available.has(option.value);
-    option.hidden = hide;
-    option.disabled = hide;
-  }
+  // Native pickers can still show hidden, disabled options. Give them only
+  // the relevant choices and leave the menu alone while the user types.
+  const choices = occasions.filter(({ value }) =>
+    value === criteria.occasion || available.has(value));
+  if (choices.length === occasion.options.length - 1 &&
+      choices.every((option, i) => occasion.options[i + 1] === option)) return;
+  occasion.replaceChildren(allOccasions, ...choices);
+  occasion.value = criteria.occasion;
 }
 
 // Fragments keep searches bookmarkable without sending the terms to the server.
 function readFragment() {
   const params = new URLSearchParams(location.hash.slice(1));
   input.value = (params.get("q") || "").slice(0, input.maxLength);
+  // A bookmark can select an occasion outside the previous filter.
+  occasion.replaceChildren(allOccasions, ...occasions);
   for (const select of filters) {
     select.value = params.get(select.name) || "";
     if (select.selectedIndex < 0) select.selectedIndex = 0;
@@ -120,9 +125,15 @@ function saveFragment(criteria, page) {
     if (value) params.set(key, value);
   }
   if (page > 1) params.set("page", page);
-  const hash = params.size ? "#" + params : "";
+  const encoded = params.toString();
+  const hash = encoded ? "#" + encoded : "";
   if (hash !== location.hash) {
-    history.replaceState(null, "", location.pathname + location.search + hash);
+    try {
+      history.replaceState(null, "", location.pathname + location.search + hash);
+    } catch (error) {
+      // A browser may rate-limit history updates. The search still succeeded.
+      if (error.name !== "SecurityError") throw error;
+    }
   }
 }
 

@@ -25,6 +25,13 @@ for file in "${files[@]}"; do
     fi
 done
 
+# A standalone build can leave an old website distribution in place.
+if ! unzip -p "$source_dir/dist/website/form-maker.zip" 'Form Maker.html' |
+    cmp -s - "$source_dir/dist/Form Maker.html"; then
+    echo "The offline ZIP does not match the current Form Maker build. Check the website branch." >&2
+    exit 1
+fi
+
 mkdir -p assets/form-maker
 for file in "${files[@]}"; do
     src="$source_dir/dist/website/$file"
