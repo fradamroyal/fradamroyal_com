@@ -973,6 +973,44 @@ test("section roots expose complete, compact year archives", () => {
   });
 });
 
+for (const section of REQUIRED_YEAR_ARCHIVES.keys()) {
+  test(`${section} RSS lists every published article in the section once, newest first`, () => {
+    const feedPath = `${section}/index.xml`;
+    const feed = readFileSync(join(BUILD_ROOT, feedPath), "utf8");
+    const feedURL = generatedURL(feedPath);
+    const alternate = [...page(`${section}/index.html`).matchAll(/<link\b[^>]*>/gi)]
+      .map(([tag]) => attributes(tag))
+      .find((link) => link.get("rel") === "alternate" && link.get("type") === "application/rss+xml");
+    assert.equal(alternate?.get("href"), feedURL, `Expected ${section} to advertise its feed.`);
+    const self = attributes(feed.match(/<atom:link\b[^>]*>/i)?.[0] || "");
+    assert.equal(self.get("rel"), "self");
+    assert.equal(self.get("href"), feedURL);
+
+    // Derive the complete set from published HTML, independent of the feed and pagination.
+    const remaining = new Map(
+      articles
+        .filter((article) => article.section === section)
+        .map((article) => [article.url, article]),
+    );
+    const items = feed.match(/<item>[\s\S]*?<\/item>/gi) || [];
+    assert.ok(remaining.size > 0, `Expected published articles in ${section}.`);
+    assert.equal(items.length, remaining.size, `Expected all years in ${feedPath}.`);
+
+    let previousDate = Infinity;
+    for (const item of items) {
+      const url = decodeHTML(item.match(/<link>([^<]+)<\/link>/i)?.[1] || "");
+      const article = remaining.get(url);
+      assert.ok(article, `Unexpected or duplicate article in ${feedPath}: ${url}`);
+      remaining.delete(url);
+      assert.equal(decodeHTML(item.match(/<guid>([^<]+)<\/guid>/i)?.[1] || ""), url);
+      const date = Date.parse(item.match(/<pubDate>([^<]+)<\/pubDate>/i)?.[1]);
+      assert.equal(date, Date.parse(article.datePublished), `Incorrect publication date for ${url}.`);
+      assert.ok(date <= previousDate, `Out-of-order article in ${feedPath}: ${url}`);
+      previousDate = date;
+    }
+  });
+}
+
 test("visible breadcrumbs match BreadcrumbList structured data", () => {
   [...pages].forEach(([relativePath, html]) => {
     if (relativePath === "index.html" || !isIndexable(html)) {
@@ -1117,7 +1155,7 @@ test("homily previews and feeds link to the scrutiny headings in the original ar
         `Expected the preview in ${relativePath} to link to ${target}.`,
       );
     }
-    for (const feedPath of ["index.xml", "homilies/2025/index.xml"]) {
+    for (const feedPath of ["index.xml", "homilies/index.xml", "homilies/2025/index.xml"]) {
       const feed = readFileSync(join(BUILD_ROOT, feedPath), "utf8");
       const item = feed.match(/<item>[\s\S]*?<\/item>/gi)
         ?.find((entry) => entry.includes(`<link>${articleURL}</link>`));

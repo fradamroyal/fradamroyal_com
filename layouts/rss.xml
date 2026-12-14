@@ -1,4 +1,14 @@
-{{/* Site-owned home feed; keep its content scope aligned with the homepage. */}}
+{{/* Match the home and section archives, including articles in year folders. */}}
+{{- $pages := .RegularPages -}}
+{{- if .IsHome -}}
+    {{- $pages = where site.RegularPages "Section" "in" site.MainSections -}}
+{{- else if and .IsSection .Parent.IsHome (in site.MainSections .Section) -}}
+    {{- $pages = .RegularPagesRecursive -}}
+{{- end -}}
+{{- $limit := .Site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}
+    {{- $pages = $pages | first $limit -}}
+{{- end -}}
 {{- $authorEmail := "" -}}
 {{- with site.Params.author -}}
     {{- if reflect.IsMap . -}}
@@ -17,11 +27,6 @@
         {{- $authorName = . -}}
     {{- end -}}
 {{- end -}}
-{{- $pages := where site.RegularPages "Section" "in" site.MainSections -}}
-{{- $limit := .Site.Config.Services.RSS.Limit -}}
-{{- if ge $limit 1 -}}
-    {{- $pages = $pages | first $limit -}}
-{{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
@@ -39,7 +44,7 @@
         {{- with .Site.Copyright }}
         <copyright>{{ . }}</copyright>
         {{- end }}
-        {{- if not .Date.IsZero }}
+        {{- if and $pages (not .Date.IsZero) }}
         <lastBuildDate>{{ (index $pages.ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
         {{- end }}
         {{- with .OutputFormats.Get "RSS" }}
