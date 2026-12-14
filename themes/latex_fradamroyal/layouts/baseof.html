@@ -3,6 +3,7 @@
 <html lang="{{ .Site.Language.Locale }}">
     <head>
     {{- partial "head.html" . -}}
+    {{- block "page-styles" . }}{{- end -}}
     </head>
     {{- $themeClass := "latex-dark-auto" -}}
     {{- if site.Params.darkmode -}}

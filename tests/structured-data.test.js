@@ -383,13 +383,20 @@ test("the about page identifies itself as an AboutPage", () => {
   assert.equal(person.name, "Adam Royal");
 });
 
-test("the Bible planner page connects its WebPage to a browser application", () => {
-  const document = page("tools/bible-reading-plan/index.html");
-  const webPage = nodeByType(document, "WebPage");
-  const application = nodeByType(document, "WebApplication");
-
-  assert.equal(application.name, "Bible Reading Plan");
-  assert.equal(application.applicationCategory, "EducationalApplication");
-  assert.equal(application.operatingSystem, "Any");
-  assertReferenceType(document, webPage, "mainEntity", "WebApplication");
+test("tool pages identify their browser applications as the main entity", () => {
+  for (const [slug, name, category] of [
+    ["bible-reading-plan", "Bible Reading Plan", "EducationalApplication"],
+    ["form-maker", "Form Maker", "BusinessApplication"],
+  ]) {
+    const document = page(`tools/${slug}/index.html`);
+    const webPage = nodeByType(document, "WebPage");
+    const application = nodeByType(document, "WebApplication");
+    assert.equal(application.name, name);
+    assert.equal(application.applicationCategory, category);
+    assert.equal(application.operatingSystem, "Any");
+    assert.equal(application.description, webPage.description);
+    assert.equal(application.url, webPage.url);
+    assertReferenceType(document, webPage, "mainEntity", "WebApplication");
+    assertReferenceType(document, application, "mainEntityOfPage", "WebPage");
+  }
 });

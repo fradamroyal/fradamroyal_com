@@ -1,0 +1,62 @@
+@import "../form-maker/style.css";
+
+/* Keep the header and prose at reading width, with room for two work areas. */
+body.form-maker-page {
+  max-width: 86rem;
+  padding: 1.25rem clamp(0.75rem, 3vw, 2.5rem);
+  --form-heading-font: "Latin Modern";
+}
+
+.form-maker-page.latex-dark-auto {
+  color-scheme: light dark;
+}
+
+.form-maker-page.latex-dark {
+  color-scheme: dark;
+}
+
+.form-maker-page > header,
+.form-maker-page > footer,
+.form-maker-help {
+  max-width: 75ch;
+  margin-inline: auto;
+}
+
+.form-maker-page .breadcrumbs {
+  margin: 0.65rem 0;
+}
+
+.form-maker-page h1 {
+  margin-bottom: 0.3rem;
+}
+
+.form-maker-intro p {
+  margin: 0 auto;
+  max-width: 80ch;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.form-maker-intro p + p {
+  margin-top: 0.75rem;
+}
+
+.form-maker-help h2 {
+  margin-top: 2rem;
+}
+
+.form-maker-help p {
+  text-align: left;
+}
+
+@media (max-width: 38rem) {
+  .form-maker-page .breadcrumbs {
+    font-size: 0.9rem;
+  }
+
+  .form-maker-page h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+}

@@ -16,6 +16,12 @@
 /css/site.*.css
   Cache-Control: public, max-age=31536000, immutable
 
+/css/form-maker.*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/form-maker.*.js
+  Cache-Control: public, max-age=31536000, immutable
+
 /js/bible-reading-plan.*.js
   Cache-Control: public, max-age=31536000, immutable
 

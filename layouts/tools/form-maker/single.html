@@ -1,0 +1,32 @@
+{{- define "body-class" -}}form-maker-page{{- end -}}
+
+{{- define "page-styles" -}}
+    {{- $opts := dict "minify" (not hugo.IsDevelopment) "targetPath" "css/form-maker.css" -}}
+    {{- $css := resources.Get "css/form-maker.css" | css.Build $opts | fingerprint -}}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+{{- end -}}
+
+{{- define "main" -}}
+    <div class="form-maker-intro">
+        {{- .Content -}}
+        <noscript><p>Turn on JavaScript to edit, preview, and export your form.</p></noscript>
+    </div>
+
+    {{- /* Only the trusted, static template from the Form Maker distribution. */ -}}
+    {{- (resources.Get "form-maker/editor.html").Content | safeHTML -}}
+
+    <section class="form-maker-help" aria-labelledby="form-maker-help-title">
+        <h2 id="form-maker-help-title">Using your form in Word or Pages</h2>
+        <p>Choose <strong>Editable DOCX</strong> to download a document you can type in. To add the form to an existing document, use <strong>Copy editable text</strong> and paste on a blank line. Word and Pages may change the spacing or borders.</p>
+        <p>To keep the exact appearance of the preview, use <strong>Copy picture</strong> or <strong>Download PNG</strong>. You can resize the picture, but its labels stay fixed.</p>
+        <p>To work on the design again, choose <strong>Save source</strong>. The next time you visit, use <strong>Open</strong> to load your <code>.form.txt</code> file.</p>
+        {{- $offline := resources.Get "form-maker/form-maker.zip" -}}
+        {{- $licenses := resources.Get "form-maker/licenses.txt" -}}
+        <p><a href="{{ $offline.RelPermalink }}" download>Download Form Maker for offline use (ZIP)</a>. Unzip the file and open <em>Form Maker.html</em> in your browser.</p>
+        <p><small><a href="{{ $licenses.RelPermalink }}">Font and software licenses</a></small></p>
+    </section>
+
+    {{- $opts := dict "minify" (not hugo.IsDevelopment) "targetPath" "js/form-maker.js" "target" "es2022" -}}
+    {{- $script := resources.Get "form-maker/app.js" | js.Build $opts | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end -}}

@@ -331,7 +331,11 @@ test("home and the main sections expose distinct, descriptive document titles", 
     ],
     [
       "tools/index.html",
-      { title: "Catholic Scripture Tools | Fr. Adam Royal", heading: "Tools" },
+      { title: "Catholic Scripture and Ministry Tools | Fr. Adam Royal", heading: "Tools" },
+    ],
+    [
+      "tools/form-maker/index.html",
+      { title: "Form Maker | Fr. Adam Royal", heading: "Form Maker" },
     ],
   ]);
 
@@ -362,11 +366,15 @@ test("priority pages expose distinct descriptions aligned with structured data",
     ],
     [
       "tools/index.html",
-      "Explore practical tools for Scripture, study, and ministry, including a dated plan for reading the entire Bible.",
+      "Create a reading plan for all 73 books of the Catholic Bible or design printable forms for your parish, school, or ministry.",
     ],
     [
       "tools/bible-reading-plan/index.html",
       "Create a dated plan for reading all 73 books of the Bible in canonical order or Fr. Adam’s preferred reading order, with CSV, Markdown, and PDF downloads.",
+    ],
+    [
+      "tools/form-maker/index.html",
+      "Design printable forms with boxes, writing lines, and signatures in your browser. Download an editable document for Microsoft Word or Apple Pages.",
     ],
   ]);
 
@@ -380,13 +388,6 @@ test("priority pages expose distinct descriptions aligned with structured data",
   });
 
   assert.equal(descriptions.size, expectations.size);
-
-  const plannerDocument = structuredData(page("tools/bible-reading-plan/index.html"));
-  const application = plannerDocument["@graph"].find(
-    (node) => node["@type"] === "WebApplication",
-  );
-  assert.ok(application, "Expected the Bible planner to expose a WebApplication.");
-  assert.equal(application.description, expectations.get("tools/bible-reading-plan/index.html"));
 });
 
 test("a reflection without a description falls back to its front matter summary", () => {
@@ -414,29 +415,85 @@ test("a reflection without a description falls back to its front matter summary"
   });
 });
 
-test("the Bible planner keeps its card summary separate from its search description", () => {
-  const summary =
-    "Create a dated plan for reading the entire Bible in canonical order or Fr. Adam’s preferred reading order.";
-  const description = metaDescription(page("tools/bible-reading-plan/index.html"));
-
-  assert.notEqual(description, summary);
-  assert.ok(
-    page("tools/index.html").includes(
-      `<p class=tool-card__description>${summary}</p>`,
-    ),
-    "Expected the Tools card to keep using the planner summary.",
-  );
-
+test("tool cards and RSS items use summaries distinct from search descriptions", () => {
+  const summaries = new Map([
+    [
+      "bible-reading-plan",
+      "Create a dated plan for reading the entire Bible in canonical order or Fr. Adam’s preferred reading order.",
+    ],
+    [
+      "form-maker",
+      "Turn a few lines of text into a printable form you can edit in Word or Pages.",
+    ],
+  ]);
+  const catalogue = page("tools/index.html");
   const toolsRSS = readFileSync(join(BUILD_ROOT, "tools", "index.xml"), "utf8");
-  const plannerItem = toolsRSS.match(
-    /<item>[^]*?<link>https:\/\/fradamroyal\.com\/tools\/bible-reading-plan\/<\/link>[^]*?<\/item>/,
-  );
-  assert.ok(plannerItem, "Expected the Tools RSS feed to contain the Bible planner item.");
-  assert.ok(
-    plannerItem[0].includes(`<description>${summary}</description>`),
-    "Expected the Tools RSS item to keep using the planner summary.",
-  );
-  assert.equal(plannerItem[0].includes(`<description>${description}</description>`), false);
+  const items = toolsRSS.match(/<item>[^]*?<\/item>/g) || [];
+  summaries.forEach((summary, slug) => {
+    const relativePath = `tools/${slug}/index.html`;
+    const url = generatedURL(relativePath);
+    assert.notEqual(metaDescription(page(relativePath)), summary);
+    assert.ok(catalogue.includes(`<p class=tool-card__description>${summary}</p>`), slug);
+    const item = items.find((xml) => xml.includes(`<link>${url}</link>`));
+    assert.ok(item, `Expected an RSS item for ${url}.`);
+    assert.ok(item.includes(`<guid>${url}</guid>`), slug);
+    assert.equal(item.match(/<description>([^]*?)<\/description>/)?.[1], summary);
+  });
+});
+
+test("only Form Maker loads its editor assets and both files have integrity hashes", () => {
+  const editor = "tools/form-maker/index.html";
+  const pattern = /\/(css|js)\/form-maker\.([0-9a-f]{64})\.(css|js)$/;
+  for (const [relativePath, html] of pages) {
+    const assets = [...html.matchAll(/<(?:link|script)\b[^>]*>/gi)]
+      .map(([tag]) => attributes(tag))
+      .filter((tag) => /^\/(css|js)\/form-maker\./.test(tag.get("src") || tag.get("href")));
+    if (relativePath !== editor) {
+      assert.equal(assets.length, 0, relativePath);
+      continue;
+    }
+
+    assert.equal(assets.length, 2);
+    assert.equal(assets[0].get("rel"), "stylesheet");
+    assert.ok(assets[1].has("defer"));
+    for (const tag of assets) {
+      const path = tag.get("src") || tag.get("href");
+      assert.match(path, pattern);
+      const [, directory, fingerprint, extension] = path.match(pattern);
+      assert.equal(directory, extension);
+      const bytes = readFileSync(join(BUILD_ROOT, path));
+      const hash = createHash("sha256").update(bytes).digest();
+      assert.equal(fingerprint, hash.toString("hex"));
+      assert.equal(tag.get("integrity"), `sha256-${hash.toString("base64")}`);
+      assert.equal(tag.get("crossorigin"), "anonymous");
+      if (extension === "css") {
+        const fonts = [...bytes.toString().matchAll(/\/css\/source-[\w-]+\.woff2/g)];
+        assert.equal(fonts.length, 3);
+        for (const [font] of fonts) assert.ok(statSync(join(BUILD_ROOT, font)).size > 0);
+      }
+    }
+  }
+});
+
+test("Form Maker publishes its workspace, offline download and licenses", () => {
+  const html = page("tools/form-maker/index.html");
+  assert.match(html, /<noscript>.*JavaScript.*<\/noscript>/s);
+  const ids = [...html.matchAll(/<[a-z][^>]*\sid=[^>]*>/gi)].map(([tag]) => attributes(tag).get("id"));
+  assert.equal(ids.length, new Set(ids).size);
+  for (const id of ["form-maker", "source", "paper", "docx", "copy-editable", "copy", "save", "open"]) {
+    assert.ok(ids.includes(id), `Missing editor control ${id}`);
+  }
+  const links = [...html.matchAll(/<a\b[^>]*>/gi)].map(([tag]) => attributes(tag));
+  for (const name of ["form-maker.zip", "licenses.txt"]) {
+    const path = `/form-maker/${name}`;
+    const link = links.find((tag) => tag.get("href") === path);
+    assert.ok(link, `Missing link to ${name}`);
+    if (name.endsWith(".zip")) assert.ok(link.has("download"));
+    assert.deepEqual(
+      readFileSync(join(BUILD_ROOT, path)),
+      readFileSync(join(REPOSITORY_ROOT, "assets", path)),
+    );
+  }
 });
 
 test("project archetypes prompt authors for a search description", () => {

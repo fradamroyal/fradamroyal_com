@@ -101,11 +101,11 @@
 {{- end -}}
 
 {{- $isArticle := and (eq $page.Kind "page") (isset $genreBySection $page.Section) -}}
-{{- $isBiblePlanner := and
-    (eq $page.Kind "page")
-    (eq $page.Section "tools")
-    (eq $page.Layout "bible-reading-plan")
+{{- $applicationCategories := dict
+    "/tools/bible-reading-plan" "EducationalApplication"
+    "/tools/form-maker" "BusinessApplication"
 -}}
+{{- $applicationCategory := index $applicationCategories $page.Path -}}
 
 {{- $webpage := dict
     "@type" $pageType
@@ -125,7 +125,7 @@
 {{- end -}}
 {{- if $isArticle -}}
     {{- $webpage = merge $webpage (dict "mainEntity" (dict "@id" $articleID)) -}}
-{{- else if $isBiblePlanner -}}
+{{- else if $applicationCategory -}}
     {{- $webpage = merge $webpage (dict "mainEntity" (dict "@id" $applicationID)) -}}
 {{- else if $isAboutPage -}}
     {{- $webpage = merge $webpage (dict "mainEntity" (dict "@id" $personID)) -}}
@@ -245,13 +245,13 @@
     {{- $graph = $graph | append $article -}}
 {{- end -}}
 
-{{- if $isBiblePlanner -}}
+{{- if $applicationCategory -}}
     {{- $application := dict
         "@type" "WebApplication"
         "@id" $applicationID
         "url" $pageURL
         "name" $page.Title
-        "applicationCategory" "EducationalApplication"
+        "applicationCategory" $applicationCategory
         "operatingSystem" "Any"
         "browserRequirements" "Requires JavaScript and a modern web browser"
         "isAccessibleForFree" true

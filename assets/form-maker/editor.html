@@ -1,0 +1,114 @@
+<div id="form-maker" data-view="editor" hidden>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="open-icon" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></symbol>
+    <symbol id="save-icon" viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H4V3z M8 3v6h7V3 M8 21v-7h8v7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="edit-icon" viewBox="0 0 24 24"><path d="M5 4h7M5 10h4M5 16h3M4 21h16M11 13l9-9 2 2-9 9-3 1z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="box-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14"/></symbol>
+    <symbol id="line-icon" viewBox="0 0 24 24"><path d="m2 17 5-12 5 12M4 13h6m4 4h8"/></symbol>
+    <symbol id="choice-icon" viewBox="0 0 24 24"><circle cx="5" cy="7" r="3"/><circle cx="5" cy="17" r="3"/><path d="M12 7h10m-10 10h10"/></symbol>
+    <symbol id="pen-icon" viewBox="0 0 24 24"><path d="M3 19h18M3 15c6-5 10-16 5-12-4 4-3 19 3 10s1 6 6 1l4-3"/></symbol>
+    <symbol id="eye-icon" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="zoom-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <div class="title-row">
+    <div class="picker">
+      <select id="sample" aria-label="Choose a starting point">
+        <option value="parish">Parish registration</option>
+        <option value="marriage">Marriage information</option>
+        <option value="baptism">Baptism testimony</option>
+        <option value="permission">Permission slip</option>
+        <option value="blank">Blank section</option>
+      </select>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </div>
+    <span id="edited" hidden>Edited</span>
+    <div class="file-actions">
+      <input id="file" type="file" accept="text/plain,.txt,.form" hidden>
+      <button id="open"><svg aria-hidden="true"><use href="#open-icon"/></svg>Open</button>
+      <button id="save" aria-keyshortcuts="Meta+S Control+S"><svg aria-hidden="true"><use href="#save-icon"/></svg>Save source</button>
+      <button id="help" aria-haspopup="dialog" aria-controls="guide"><svg aria-hidden="true"><use href="#book"/></svg><span>Guide</span></button>
+    </div>
+  </div>
+  <div class="view-switch" role="group" aria-label="Workspace view">
+    <button data-show="editor" aria-pressed="true">Editor</button>
+    <button data-show="preview" aria-pressed="false">Preview &amp; Export</button>
+  </div>
+  <div class="workspace">
+    <section id="editor" aria-labelledby="editor-title">
+      <div class="section-top">
+        <h2 id="editor-title"><svg aria-hidden="true"><use href="#edit-icon"/></svg>Section text</h2>
+        <span id="count"></span>
+      </div>
+      <div class="insert" role="group" aria-label="Insert a row">
+        <button data-row="First name | Last name"><svg aria-hidden="true"><use href="#box-icon"/></svg>Boxes</button>
+        <button data-row="Address ___"><svg aria-hidden="true"><use href="#line-icon"/></svg>Line</button>
+        <button data-row="Question? ___ Yes ___ No"><svg aria-hidden="true"><use href="#choice-icon"/></svg>Yes / No</button>
+        <button data-row="@sign Signature | Date"><svg aria-hidden="true"><use href="#pen-icon"/></svg>Signature</button>
+      </div>
+      <div id="writing">
+        <div id="numbers" aria-hidden="true"></div>
+        <textarea id="source" aria-label="Section source" aria-describedby="syntax-hints editor-error" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type a label, or insert a row above."></textarea>
+        <div id="measure" aria-hidden="true"></div>
+      </div>
+      <div id="editor-error" role="alert" hidden></div>
+      <div id="editor-status" role="status"></div>
+      <div class="hint" id="syntax-hints"><span><code>|</code> Split a row</span><span><code>___</code> Add a line</span><span><code>@sign</code> Signature</span></div>
+    </section>
+    <section id="preview" aria-labelledby="preview-title">
+      <div class="section-top">
+        <h2 id="preview-title"><svg aria-hidden="true"><use href="#eye-icon"/></svg>Picture preview</h2>
+        <button id="zoom" aria-pressed="false" aria-label="Enlarge preview" title="Enlarge preview"><svg aria-hidden="true"><use href="#zoom-icon"/></svg></button>
+        <label class="width">Width <span><input id="width" type="number" required aria-errormessage="notice" min="1" max="12" step="0.25" value="6.5" aria-label="Section width in inches"> in</span></label>
+      </div>
+      <div id="board" tabindex="0" role="region" aria-label="Scrollable form preview">
+        <div id="sheet">
+          <div id="ruler" aria-hidden="true"></div>
+          <div id="paper"></div>
+        </div>
+        <div id="notice" role="alert" hidden></div>
+      </div>
+      <div id="options">
+        <div class="info">
+          <output id="size"></output>
+          <label><input type="checkbox" id="calibrate">1-inch test mark</label>
+          <button id="png" disabled><svg aria-hidden="true"><use href="#download"/></svg>Download PNG</button>
+        </div>
+        <label id="pad-option" hidden><input type="checkbox" id="pad" checked>Add blank space on the right to fit a 6½-inch column</label>
+      </div>
+      <div class="export">
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="actions" role="group" aria-label="Export section">
+          <button id="docx" class="primary" title="Download editable tables for Word or Pages" disabled><svg aria-hidden="true"><use href="#download"/></svg>Editable DOCX</button>
+          <button id="copy-editable" aria-keyshortcuts="Meta+Shift+Enter Control+Shift+Enter" title="Copy editable text (⌘/Ctrl + Shift + Enter)" disabled><svg aria-hidden="true"><use href="#edit-icon"/></svg>Copy editable text</button>
+          <button id="copy" aria-keyshortcuts="Meta+Enter Control+Enter" title="Copy picture (⌘/Ctrl + Enter)" disabled><svg aria-hidden="true"><use href="#copy-icon"/></svg>Copy picture</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="section-top"><h2 id="guide-title">Writing a section</h2><button id="close" aria-label="Close guide"><svg aria-hidden="true"><use href="#close-icon"/></svg></button></div>
+    <div class="instructions" tabindex="0" role="region" aria-label="Guide content">
+      <p>Write one row per line. A blank line separates groups of boxes. Choose <strong>Save source</strong> to download your design as a <code>.form.txt</code> file. Use <strong>Open</strong> to edit it again.</p>
+      <dl>
+        <dt>Groom | Bride</dt><dd>Make two boxes. Use more bars to add fields. Use \| to print a literal bar.</dd>
+        <dt>Address</dt><dd>Make a single full-width box.</dd>
+        <dt>Name ___</dt><dd>Add a writing line after the label. A short blank gets a continuation line automatically.</dd>
+        <dt>___</dt><dd>Add a full writing line.</dd>
+        <dt>Baptized? ___ Yes ___ No</dt><dd>Keep two choices together.</dd>
+        <dt>@sign Witness | Date</dt><dd>Draw a signature line with a caption and optional date.</dd>
+        <dt>@width 6.5in</dt><dd>Set the width on the first line or use the width control. For an unpadded image, use a line like @width 5.5in tight.</dd>
+      </dl>
+      <h3>Moving to Word or Pages</h3>
+      <p><strong>Editable DOCX</strong> downloads tables you can edit in either app. Type in a cell or change its label. You control the layout after export. Save the source separately to keep using Form Maker’s automatic spacing.</p>
+      <p><strong>Copy editable text</strong> puts the section on the clipboard. Press ⌘ + Shift + Enter or Ctrl + Shift + Enter, then paste on a blank line. Type below a box label or in a blank cell. In Pages, double-click inside a cell to edit. Pasted tables fit a 6½-inch column. Check widths, borders and page breaks after pasting. Use the DOCX for a specific width.</p>
+      <p><strong>Copy picture</strong> preserves the preview. Press ⌘ + Enter or Ctrl + Enter, then paste on a blank line. The test mark and extra right space apply only to pictures.</p>
+      <p>For US Letter with one-inch margins, keep the right-hand space on narrower sections. Pages can shrink pictures taller than 6½ inches. In <strong>Arrange → Size</strong>, lock the proportions and set the width to 6½ inches including any padding. For a different column, turn off padding and use the section width.</p>
+      <p>Use the optional one-inch test mark to check scaling. Turn it off before making your final copy. Nothing you type is uploaded.</p>
+    </div>
+  </dialog>
+</div>

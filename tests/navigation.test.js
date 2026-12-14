@@ -815,6 +815,7 @@ test("low-value crawl surfaces are absent while canonical content remains indexe
     "reflections/index.html",
     "tools/index.html",
     "tools/bible-reading-plan/index.html",
+    "tools/form-maker/index.html",
     ...[...REQUIRED_YEAR_ARCHIVES].flatMap(([section, years]) =>
       years.map((year) => `${section}/${year}/index.html`),
     ),
@@ -833,6 +834,27 @@ test("low-value crawl surfaces are absent while canonical content remains indexe
     const html = pagesByURL.get(url);
     assert.ok(html, `Expected sitemap URL ${url} to resolve to canonical output.`);
     assert.ok(isIndexable(html), `Expected sitemap URL ${url} to remain indexable.`);
+  });
+});
+
+test("the Tools catalogue links to the Bible planner and Form Maker in order", () => {
+  const cards = elementsWithClass(page("tools/index.html"), "article", "tool-card");
+  const tools = [
+    ["bible-reading-plan", "Bible Reading Plan", "Scripture"],
+    ["form-maker", "Form Maker", "Ministry"],
+  ];
+  tools.forEach(([slug, title, category], index) => {
+    const card = cards[index];
+    assert.ok(card, `Expected a card for ${title}.`);
+    assertVisible(card, title);
+    const link = elementWithClass(card.html, "a", "tool-card__link", title);
+    const heading = elementWithClass(card.html, "h2", "tool-card__title", title);
+    const meta = elementWithClass(card.html, "p", "tool-card__meta", title);
+    assert.ok(heading.attributes.get("id"));
+    assert.equal(link.attributes.get("href"), `/tools/${slug}/`);
+    assert.equal(link.attributes.get("aria-labelledby"), heading.attributes.get("id"));
+    assert.equal(textContent(heading.innerHTML), title);
+    assert.equal(textContent(meta.innerHTML), `Tool ${index + 1} · ${category}`);
   });
 });
 

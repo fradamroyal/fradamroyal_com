@@ -17,6 +17,8 @@ const BASELINE_SECURITY_HEADERS = [
 ];
 const EXPECTED_CACHE_PATTERNS = [
   "/css/site.*.css",
+  "/css/form-maker.*.css",
+  "/js/form-maker.*.js",
   "/js/bible-reading-plan.*.js",
   "/css/*.woff",
   "/css/*.woff2",
@@ -115,6 +117,8 @@ test("the patterns match nested reflection images without matching other images"
   ).map(([pattern]) => pattern);
   const immutableAssets = [
     `/css/site.${"a".repeat(64)}.css`,
+    `/css/form-maker.${"c".repeat(64)}.css`,
+    `/js/form-maker.${"d".repeat(64)}.js`,
     `/js/bible-reading-plan.${"b".repeat(64)}.js`,
     "/css/Libertinus-regular-QCO4PQ33.woff2",
     "/css/LM-regular-OADBJPBU.woff",
@@ -126,6 +130,9 @@ test("the patterns match nested reflection images without matching other images"
   ];
   const mutableAssets = [
     "/css/site.css",
+    "/css/form-maker.css",
+    "/js/form-maker.js",
+    "/form-maker/form-maker.zip",
     "/css/site.css.map",
     "/js/bible-reading-plan.js",
     "/js/bible-reading-plan.js.map",

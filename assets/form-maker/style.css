@@ -1,0 +1,242 @@
+@font-face {font-family:'Source Sans';font-weight:400;font-display:swap;src:url('./source-sans-3-latin-400-normal.woff2') format('woff2')}
+@font-face {font-family:'Source Sans';font-weight:600;font-display:swap;src:url('./source-sans-3-latin-600-normal.woff2') format('woff2')}
+@font-face {font-family:'Source Serif';font-weight:400;font-display:swap;src:url('./source-serif-4-latin-400-normal.woff2') format('woff2')}
+
+/* Host pages supply their own body, heading and navigation. All editor styles
+   stay within this root, including the narrow-screen controls and dialog. */
+#form-maker {
+  --ink: var(--body-color);
+  --accent: var(--link-visited);
+  --paper: light-dark(#fff, #303032);
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 22%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 39%, var(--paper));
+  --wash: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  --highlight: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  --warning: light-dark(#9b2714, #ffb8a5);
+  --code: "SFMono-Regular", Menlo, Consolas, monospace;
+  --serif: var(--form-heading-font, "Source Serif"), Georgia, serif;
+  margin: 1.5rem auto 0;
+  border-top: 2px solid var(--ink);
+  color: var(--ink);
+  font: 16px/1.4 "Source Sans", system-ui, sans-serif;
+  text-align: left;
+}
+
+#form-maker *, #form-maker *::before, #form-maker *::after {box-sizing: border-box}
+#form-maker[hidden], #form-maker [hidden], #form-maker .symbols {display: none !important}
+#form-maker :is(h2, h3, p, dl, dd) {margin: 0; text-align: left; hyphens: none}
+#form-maker :is(button, label, h2, .file-actions, .section-top, .title-row, .actions, .insert, .info, .hint, .picker) {
+  display: flex;
+  align-items: center;
+}
+#form-maker svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  height: 18px;
+  width: 18px;
+  flex: none;
+}
+#form-maker :is(button, select, input) {font: inherit; color: inherit}
+#form-maker :is(button, select, input[type=checkbox], label:has(input[type=checkbox])) {cursor: pointer}
+#form-maker button {
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  gap: 7px;
+  padding: 8px 12px;
+}
+#form-maker button:hover:not(:disabled) {background: var(--highlight); color: var(--accent)}
+#form-maker button:disabled {opacity: .55; cursor: default}
+#form-maker :focus-visible {outline: 2px solid var(--link-focus-outline, var(--accent)); outline-offset: 2px}
+#form-maker .title-row {gap: 12px; padding: 14px 0; min-height: 70px}
+#form-maker .picker {min-width: 0; position: relative}
+#form-maker select {
+  font: 600 26px/1.25 var(--serif);
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 3px 32px 3px 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+#form-maker option {color: var(--ink); background: var(--paper); font: 16px "Source Sans", sans-serif}
+#form-maker .picker svg {pointer-events: none; position: absolute; right: 1px; color: var(--accent); width: 22px; height: 22px}
+#form-maker .picker:hover select {color: var(--accent)}
+#form-maker #edited {color: var(--warning); font-size: 14px; font-weight: 600}
+#form-maker .file-actions {margin-left: auto; gap: 4px}
+#form-maker #save, #form-maker .actions button {border-color: var(--line)}
+#form-maker #help {color: var(--accent)}
+#form-maker .view-switch, #form-maker #editor-error, #form-maker #editor-status {display: none}
+
+#form-maker .workspace {
+  display: grid;
+  grid-template-columns: minmax(390px, 42%) minmax(0, 1fr);
+  gap: 18px;
+}
+#form-maker :is(section, dialog) {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 0;
+}
+#form-maker #editor, #form-maker #preview {display: flex; flex-direction: column}
+#form-maker #preview {container-type: inline-size}
+#form-maker .section-top {
+  padding: 0 18px;
+  min-height: 57px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  gap: 12px;
+}
+#form-maker h2 {font: 600 19px/1.2 "Source Sans", sans-serif; gap: 9px}
+#form-maker h2 svg {color: var(--accent); width: 19px; height: 19px}
+#form-maker #count {color: var(--muted); font-size: 14px}
+#form-maker .insert {
+  padding: 8px 10px;
+  gap: 3px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  background: var(--wash);
+}
+#form-maker .insert button {padding: 6px 8px; gap: 6px}
+#form-maker .insert svg {color: var(--accent); width: 16px; height: 16px}
+#form-maker #writing {position: relative; flex: 1; min-height: 280px; overflow: hidden}
+#form-maker :is(#source, #measure, #numbers) {
+  font: 14px/26px var(--code);
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+#form-maker :is(#source, #measure) {position: absolute; left: 46px; width: calc(100% - 62px); color: var(--ink)}
+#form-maker #source {resize: none; outline: 0; top: 0; height: 100%; background: transparent; padding: 16px 0; caret-color: var(--accent)}
+#form-maker #writing:focus-within {box-shadow: inset 3px 0 var(--accent)}
+#form-maker #measure {visibility: hidden; pointer-events: none}
+#form-maker #numbers {position: absolute; top: 16px; left: 0; width: 32px; color: var(--muted); text-align: right; font-size: 12px; pointer-events: none}
+#form-maker #numbers .issue {color: var(--warning); font-weight: bold}
+#form-maker .hint {border-top: 1px solid var(--rule); padding: 14px 16px; gap: 8px 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px}
+#form-maker code {color: var(--accent); background: var(--highlight); border-radius: 3px; padding: 3px 5px; margin-right: 2px; font: 12px var(--code)}
+#form-maker.dragging #editor {outline: 3px dashed var(--accent)}
+
+#form-maker .width {color: var(--muted); gap: 8px; font-size: 15px}
+#form-maker .width span {display: flex; align-items: center; gap: 4px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 4px}
+#form-maker .width input {width: 55px; border: 0; color: var(--ink); padding: 0; font-weight: 600; background: transparent}
+#form-maker .width span:focus-within {outline: 2px solid var(--accent)}
+#form-maker .width input:focus {outline: none}
+#form-maker #zoom {margin-left: auto; padding: 7px; color: var(--accent)}
+#form-maker #zoom[aria-pressed=true] {background: var(--highlight)}
+#form-maker #board {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 320px;
+  max-height: max(58svh, 440px);
+  overflow: auto;
+  padding: 20px max(24px, 6%) 32px;
+  background-color: light-dark(#eceef1, #222225);
+  background-image: radial-gradient(circle, light-dark(#cfd2d7, #404045) .8px, transparent 1px);
+  background-size: 15px 15px;
+}
+#form-maker :is(#board, .instructions):focus-visible {outline-offset: -3px}
+#form-maker #sheet {margin: auto; width: 100%; max-width: 900px; flex-shrink: 0}
+#form-maker #board.zoomed #sheet {width: max(130%, 850px); max-width: none}
+#form-maker #board.zoomed #paper {cursor: zoom-out}
+#form-maker #paper {background: white; cursor: zoom-in; box-shadow: 0 5px 16px #16151a17, 0 1px 3px #16151a30}
+#form-maker canvas {display: block; width: 100%; height: auto}
+#form-maker #ruler {margin: 0 0 12px; position: relative; height: 24px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums}
+#form-maker #ruler::before {position: absolute; bottom: 0; left: 0; right: 0; content: ""; height: 4px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px var(--tick)); border-right: 1px solid var(--line)}
+#form-maker #ruler span {position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap}
+#form-maker #ruler span::after {content: ""; display: block; width: 1px; height: 8px; background: var(--muted); margin: auto}
+#form-maker #notice {margin: auto; max-width: 320px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 18px; text-align: center}
+#form-maker #notice.error {color: var(--warning)}
+#form-maker #options {padding: 9px 18px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule)}
+#form-maker .info {justify-content: space-between; gap: 8px 16px; flex-wrap: wrap}
+#form-maker #size {font-variant-numeric: tabular-nums; margin-right: auto}
+#form-maker input[type=checkbox] {margin: 0 7px 0 0; width: 16px; height: 16px; flex: none; accent-color: var(--accent)}
+#form-maker #pad-option {margin-top: 10px}
+#form-maker #png {font-size: 14px; padding: 4px 0; gap: 5px; color: var(--accent)}
+#form-maker #png svg {width: 16px; height: 16px}
+#form-maker .export {padding: 14px 18px; border-top: 1px solid var(--rule)}
+#form-maker #status {font-size: 15px; color: var(--accent); margin-bottom: 10px; line-height: 1.25}
+#form-maker #status:empty {display: none}
+#form-maker .actions {gap: 10px}
+#form-maker .actions button {flex: 1}
+#form-maker .actions .primary {color: var(--body-bg-color); background: var(--accent); border-color: var(--accent)}
+#form-maker .actions .primary:hover:not(:disabled) {background: var(--ink); border-color: var(--ink); color: var(--paper)}
+#form-maker dialog {width: min(550px, 94vw); max-height: 85svh; padding: 0}
+#form-maker dialog::backdrop {background: #16151a74}
+#form-maker .instructions {overflow: auto; padding: 20px; max-height: calc(85svh - 60px)}
+#form-maker .instructions :is(p, dd) {margin: 0 0 14px}
+#form-maker dt {font: 14px/1.6 var(--code); color: var(--accent); overflow-wrap: anywhere}
+#form-maker h3 {font: 600 20px/1.3 var(--serif); margin: 20px 0 8px}
+
+@media (max-width: 1100px) {
+  #form-maker .workspace {gap: 12px}
+  #form-maker .insert {gap: 1px; padding: 8px}
+  #form-maker .insert button {padding: 6px}
+  #form-maker :is(.section-top, .hint, .export, #options) {padding-inline: 14px}
+  #form-maker .hint {gap: 10px}
+  #form-maker :is(#source, #measure) {left: 38px; width: calc(100% - 50px)}
+  #form-maker #numbers {width: 25px}
+}
+@media (max-width: 840px) {
+  #form-maker .workspace {display: block}
+  #form-maker select {font-size: 23px}
+  #form-maker .file-actions button {padding: 8px; gap: 5px}
+  #form-maker .view-switch {display: flex; gap: 4px; padding: 3px; margin: 0 0 12px; background: var(--rule); border-radius: 5px}
+  #form-maker .view-switch button {flex: 1}
+  #form-maker .view-switch [aria-pressed=true] {background: var(--paper); color: var(--accent); box-shadow: 0 1px 4px #16151a22}
+  #form-maker[data-view=editor] #preview, #form-maker[data-view=preview] #editor {display: none}
+  #form-maker :is(#editor-error, #editor-status:not(:empty)) {display: block; padding: 10px 14px; color: var(--accent); border-top: 1px solid var(--rule)}
+  #form-maker #editor-error {color: var(--warning)}
+  #form-maker :is(#source, #measure) {font-size: 16px}
+  #form-maker .section-top {min-height: 53px}
+  #form-maker #board {min-height: 250px}
+  #form-maker .insert {justify-content: space-between}
+}
+@media (max-width: 670px) {
+  #form-maker {margin-top: 1rem}
+  #form-maker .title-row {display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; padding: 9px 0}
+  #form-maker .picker {justify-self: start; max-width: 100%}
+  #form-maker .file-actions {grid-column: 1 / -1; width: 100%; justify-content: space-between}
+  #form-maker .file-actions button {font-size: 15px}
+}
+@media (max-width: 470px) {
+  #form-maker .insert svg, #form-maker h2 svg {display: none}
+  #form-maker h2 {font-size: 17px}
+  #form-maker .hint {font-size: 13px; gap: 10px}
+  #form-maker .width {gap: 4px}
+  #form-maker .width input {width: 46px; font-size: 16px}
+  #form-maker .width span {padding: 5px}
+  #form-maker .width input {-moz-appearance: textfield; appearance: textfield}
+  #form-maker .width input::-webkit-inner-spin-button {appearance: none}
+  #form-maker #preview .section-top {gap: 4px; padding-inline: 10px}
+  #form-maker .actions button, #form-maker .insert button {font-size: 14px}
+}
+@container (max-width: 525px) {
+  #form-maker .actions {display: grid; grid-template-columns: 1fr 1fr; gap: 8px}
+  #form-maker .actions button {padding: 9px 5px; gap: 5px}
+  #form-maker #docx {grid-column: 1 / -1}
+}
+@container (max-width: 370px) {
+  #form-maker .actions svg {display: none}
+}
+@container (max-width: 440px) {
+  #form-maker #size {width: 100%}
+}
+@container (max-width: 290px) {
+  #form-maker .actions {grid-template-columns: 1fr}
+}

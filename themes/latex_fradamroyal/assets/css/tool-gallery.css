@@ -52,6 +52,7 @@
 }
 
 .tool-card__media {
+  container-type: inline-size;
   display: grid;
   aspect-ratio: 3 / 2;
   overflow: hidden;
@@ -75,9 +76,9 @@
 .tool-card__mark {
   padding: 1rem;
   color: var(--body-color);
-  font-size: clamp(1.75rem, 7vw, 3rem);
+  font-size: clamp(1.5rem, 13cqi, 3rem);
   font-variant-caps: small-caps;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.025em;
   line-height: 1;
   text-align: center;
 }
