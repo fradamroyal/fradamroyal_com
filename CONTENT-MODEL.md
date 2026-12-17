@@ -23,6 +23,10 @@ variations similarly. Vigil, night, and day Mass forms normally use the parent
 occasion while retaining the precise form in `title` and `[[readings]]`;
 keep the Easter Vigil distinct as `easter-vigil`.
 
+For the Advent weekday propers from December 17 through December 24, use
+the date as the occasion, as in `december-17` for “December 17.” Sundays
+retain their own occasions.
+
 Use the underlying liturgy when a visible title emphasizes a pastoral program
 or local theme. Classify fixed celebrations in the season in which their dated
 liturgy occurs; the season field records liturgical context, not rank. Confirm
@@ -31,7 +35,7 @@ alone.
 
 Add a new occasion only when a page needs it and no registered value expresses
 the same liturgy. Keep identifiers stable and add an accurate human label to
-the registry. The current published corpus uses 159 occasions across 239
+the registry. The current published corpus uses 160 occasions across 240
 homilies; every addition must remain deliberate and backed by a real content
 record, including a draft in progress. Registry membership never generates a
 hub automatically.
