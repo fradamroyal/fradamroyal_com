@@ -23,7 +23,7 @@ label = 'Gospel'
 citation = 'Luke 1:26–38'
 +++
 
-“*The power of the Most High will overshadow you*.” That word, “overshadow,” is not very common in the Scriptures. In fact, the Greek word we translate as “overshadow” is used only five times in the whole of the New Testament. And three of those five times, it’s Luke who uses it. So it seems to mean something to him.
+“The power of the Most High will overshadow you.” That word, “overshadow,” is not very common in the Scriptures. In fact, the Greek word we translate as “overshadow” is used only five times in the whole of the New Testament. And three of those five times, it is Luke who uses it. So it seems to mean something to him.
 
 The first time is here, at the Annunciation. The second is at the Transfiguration. The disciples are given a vision of the radiant glory of Christ. And Luke tells us that the cloud that descends over them, the cloud from which they hear the voice of the Father speak, overshadows them. The third and final time is in the Acts of the Apostles. And there he uses the word in its woodenly literal sense. Peter’s shadow falls on someone. And the moment that happens, God’s power is manifest. A miracle occurs.
 
