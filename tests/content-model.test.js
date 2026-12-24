@@ -75,7 +75,7 @@ const EXCLUDED_AUTHORED_FIELDS = [
   "themes",
 ];
 const EXPECTED_SEASON_COUNTS = {
-  advent: 27,
+  advent: 28,
   christmas: 11,
   easter: 19,
   lent: 17,
@@ -220,6 +220,12 @@ const NORMALIZATION_CASES = [
     date: "2026-12-22",
     season: "advent",
     occasion: "december-22",
+  },
+  {
+    source: "content/homilies/2026/december_23.md",
+    date: "2026-12-23",
+    season: "advent",
+    occasion: "december-23",
   },
 ];
 
@@ -1049,8 +1055,8 @@ test("every authored reading record is complete and uses an SBL citation", () =>
     result.records.forEach((record) => labels.add(record.label));
   });
 
-  assert.equal(sourcesWithReadings, 245);
-  assert.equal(totalRecords, 917);
+  assert.equal(sourcesWithReadings, 246);
+  assert.equal(totalRecords, 920);
   [1, 3, 4, 5, 8, 17].forEach((count) => assert.ok(recordCounts.has(count)));
   [
     "Responsorial Psalm",
@@ -1107,10 +1113,10 @@ test("every published homily has complete registered metadata", () => {
     readingCount += readings;
   });
 
-  assert.equal(publishedCount, 243);
+  assert.equal(publishedCount, 244);
   assert.deepEqual(seasonCounts, EXPECTED_SEASON_COUNTS);
-  assert.equal(readingCount, 915);
-  assert.equal(publishedOccasions.size, 162);
+  assert.equal(readingCount, 918);
+  assert.equal(publishedOccasions.size, 163);
   assert.deepEqual(
     [...registeredOccasionUsage].sort(),
     Object.keys(model.liturgical_occasions),
