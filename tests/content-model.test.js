@@ -76,7 +76,7 @@ const EXCLUDED_AUTHORED_FIELDS = [
 ];
 const EXPECTED_SEASON_COUNTS = {
   advent: 28,
-  christmas: 17,
+  christmas: 18,
   easter: 19,
   lent: 17,
   "ordinary-time": 163,
@@ -244,6 +244,12 @@ const NORMALIZATION_CASES = [
     date: "2026-12-31",
     season: "christmas",
     occasion: "seventh-day-in-the-octave-of-christmas",
+  },
+  {
+    source: "content/homilies/2027/mary_mother_of_god.md",
+    date: "2027-01-01",
+    season: "christmas",
+    occasion: "mary-mother-of-god",
   },
 ];
 
@@ -1073,8 +1079,8 @@ test("every authored reading record is complete and uses an SBL citation", () =>
     result.records.forEach((record) => labels.add(record.label));
   });
 
-  assert.equal(sourcesWithReadings, 252);
-  assert.equal(totalRecords, 941);
+  assert.equal(sourcesWithReadings, 253);
+  assert.equal(totalRecords, 945);
   [1, 3, 4, 5, 8, 17].forEach((count) => assert.ok(recordCounts.has(count)));
   [
     "Responsorial Psalm",
@@ -1131,9 +1137,9 @@ test("every published homily has complete registered metadata", () => {
     readingCount += readings;
   });
 
-  assert.equal(publishedCount, 250);
+  assert.equal(publishedCount, 251);
   assert.deepEqual(seasonCounts, EXPECTED_SEASON_COUNTS);
-  assert.equal(readingCount, 939);
+  assert.equal(readingCount, 943);
   assert.equal(publishedOccasions.size, 166);
   assert.deepEqual(
     [...registeredOccasionUsage].sort(),

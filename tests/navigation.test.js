@@ -42,7 +42,7 @@ const IMAGE_EXTENSIONS = new Set([
   ".webp",
 ]);
 const REQUIRED_YEAR_ARCHIVES = new Map([
-  ["homilies", ["2024", "2025", "2026"]],
+  ["homilies", ["2024", "2025", "2026", "2027"]],
   ["reflections", ["2024", "2025", "2026"]],
 ]);
 
